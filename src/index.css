@@ -1,0 +1,583 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #0F0F0F;
+  --color-surface: #161616;
+  --color-ink: #FAFAFA;
+  --color-muted: #8E8E8E;
+  --color-hairline: #242424;
+  --color-accent: #F97316;
+  --color-accent-hover: #EA580C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0F0F0F;
+    color: #FAFAFA;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  button,
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F97316;
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Scoped DesignSkill Preview & Sandbox Isolation
+   All theme preview styles are strictly isolated inside .ds-preview-scope
+   and driven by inline CSS custom properties (--ds-*), preventing any leak
+   into the main editorial host UI.
+   ========================================================================== */
+
+.ds-preview-scope {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-body);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ds-preview-scope .ds-display {
+  font-family: var(--ds-font-display);
+}
+
+.ds-preview-scope .ds-surface {
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+}
+
+.ds-preview-scope .ds-muted {
+  color: var(--ds-muted);
+}
+
+.ds-preview-scope .ds-btn-primary {
+  background-color: var(--ds-primary);
+  color: var(--ds-primary-text);
+  border-radius: var(--ds-radius);
+  border: 1px solid transparent;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-preview-scope .ds-btn-primary:hover {
+  opacity: 0.94;
+}
+
+.ds-preview-scope .ds-btn-secondary {
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.ds-preview-scope .ds-input {
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+}
+
+/* 1. Soft 3D Claymorphism */
+.ds-preview-scope[data-variant="claymorphism"] {
+  background: radial-gradient(circle at 18% 15%, #EDE9FE 0%, #F6F4FF 55%, #E6FAF2 100%);
+}
+.ds-preview-scope[data-variant="claymorphism"] .ds-surface {
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    10px 10px 22px rgba(109, 90, 173, 0.14),
+    -6px -6px 14px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(124, 58, 237, 0.08),
+    inset 0 4px 8px rgba(255, 255, 255, 0.95);
+}
+.ds-preview-scope[data-variant="claymorphism"] .ds-btn-primary {
+  border-radius: 9999px;
+  box-shadow:
+    0 8px 16px rgba(124, 58, 237, 0.28),
+    inset 0 -4px 6px rgba(59, 7, 100, 0.22),
+    inset 0 4px 6px rgba(255, 255, 255, 0.35);
+}
+.ds-preview-scope[data-variant="claymorphism"] .ds-btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+.ds-preview-scope[data-variant="claymorphism"] .ds-btn-secondary {
+  border-radius: 9999px;
+  background-color: #D1FAE5;
+  color: #065F46;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    4px 6px 12px rgba(16, 185, 129, 0.15),
+    inset 0 -3px 5px rgba(6, 95, 70, 0.1),
+    inset 0 3px 5px rgba(255, 255, 255, 0.75);
+}
+.ds-preview-scope[data-variant="claymorphism"] .ds-input {
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 3px 3px 7px rgba(109, 90, 173, 0.12),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.95);
+}
+
+/* 2. Warm Editorial Print */
+.ds-preview-scope[data-variant="editorial-print"] {
+  background-color: #F6F2EA;
+  background-image: linear-gradient(to bottom, rgba(22, 21, 20, 0.025) 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+.ds-preview-scope[data-variant="editorial-print"] .ds-surface {
+  box-shadow: none;
+  border: 1px solid #C9C2B6;
+  border-radius: 0px;
+}
+.ds-preview-scope[data-variant="editorial-print"] .ds-btn-primary,
+.ds-preview-scope[data-variant="editorial-print"] .ds-btn-secondary,
+.ds-preview-scope[data-variant="editorial-print"] .ds-input {
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+/* 3. 16-Bit Retro Pixel */
+.ds-preview-scope[data-variant="retro-pixel"] {
+  background-color: #F4EFE0;
+  background-image: radial-gradient(rgba(27, 25, 46, 0.12) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+.ds-preview-scope[data-variant="retro-pixel"] .ds-surface {
+  border: 2px solid #1B192E;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0px #1B192E;
+}
+.ds-preview-scope[data-variant="retro-pixel"] .ds-btn-primary {
+  border: 2px solid #1B192E;
+  border-radius: 0px;
+  box-shadow: 3px 3px 0px #1B192E;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ds-preview-scope[data-variant="retro-pixel"] .ds-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1B192E;
+}
+.ds-preview-scope[data-variant="retro-pixel"] .ds-btn-secondary {
+  border: 2px solid #1B192E;
+  border-radius: 0px;
+  box-shadow: 3px 3px 0px #1B192E;
+  background-color: #FFE156;
+  color: #1B192E;
+  font-family: var(--font-mono);
+}
+.ds-preview-scope[data-variant="retro-pixel"] .ds-input {
+  border: 2px solid #1B192E;
+  border-radius: 0px;
+  box-shadow: inset 2px 2px 0px rgba(27, 25, 46, 0.14);
+}
+
+/* 4. Swiss Brutalist Grid */
+.ds-preview-scope[data-variant="swiss-brutalist"] {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.ds-preview-scope[data-variant="swiss-brutalist"] .ds-surface {
+  border: 1.5px solid #000000;
+  border-radius: 0px;
+  box-shadow: none;
+}
+.ds-preview-scope[data-variant="swiss-brutalist"] .ds-btn-primary {
+  border: 1.5px solid #000000;
+  border-radius: 0px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="swiss-brutalist"] .ds-btn-secondary {
+  border: 1.5px solid #000000;
+  border-radius: 0px;
+  background-color: #FFFFFF;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="swiss-brutalist"] .ds-input {
+  border: 1.5px solid #000000;
+  border-radius: 0px;
+}
+
+/* 5. Kyoto Paper Minimal */
+.ds-preview-scope[data-variant="kyoto-minimal"] {
+  background-color: #F7F5EF;
+}
+.ds-preview-scope[data-variant="kyoto-minimal"] .ds-surface {
+  border: 1px solid #E4DFD4;
+  box-shadow: 0 1px 2px rgba(38, 36, 33, 0.03);
+}
+.ds-preview-scope[data-variant="kyoto-minimal"] .ds-btn-primary {
+  letter-spacing: 0.03em;
+}
+
+/* 6. Tactile Industrial Hardware */
+.ds-preview-scope[data-variant="industrial-hardware"] {
+  background-color: #ECEBE7;
+  background-image: radial-gradient(rgba(30, 30, 29, 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.ds-preview-scope[data-variant="industrial-hardware"] .ds-surface {
+  background-color: #F4F3EF;
+  border: 1px solid #CECCC4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(20, 20, 19, 0.07);
+}
+.ds-preview-scope[data-variant="industrial-hardware"] .ds-btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 #B33412,
+    0 3px 6px rgba(0, 0, 0, 0.14);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ds-preview-scope[data-variant="industrial-hardware"] .ds-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.ds-preview-scope[data-variant="industrial-hardware"] .ds-input {
+  background-color: #E3E1DB;
+  border: 1px solid #C5C2B8;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.09);
+  font-family: var(--font-mono);
+}
+
+/* 7. Bauhaus Geometric */
+.ds-preview-scope[data-variant="bauhaus-geometric"] {
+  background-color: #F9F6EE;
+}
+.ds-preview-scope[data-variant="bauhaus-geometric"] .ds-surface {
+  border: 2px solid #111111;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0px #1B49A8;
+}
+.ds-preview-scope[data-variant="bauhaus-geometric"] .ds-btn-primary {
+  border: 2px solid #111111;
+  border-radius: 0px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0px #111111;
+}
+.ds-preview-scope[data-variant="bauhaus-geometric"] .ds-btn-secondary {
+  border: 2px solid #111111;
+  border-radius: 0px;
+  background-color: #EAB308;
+  color: #111111;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="bauhaus-geometric"] .ds-input {
+  border: 2px solid #111111;
+  border-radius: 0px;
+}
+
+/* 8. Frosted Bento Light */
+.ds-preview-scope[data-variant="frosted-bento"] {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(191, 219, 254, 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 86% 18%, rgba(254, 215, 170, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 60% 88%, rgba(216, 180, 254, 0.55) 0%, transparent 50%),
+    #F3F6FC;
+}
+.ds-preview-scope[data-variant="frosted-bento"] .ds-surface {
+  background-color: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+.ds-preview-scope[data-variant="frosted-bento"] .ds-input {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+/* 9. Obsidian Linear SaaS */
+.ds-preview-scope[data-variant="obsidian-saas"] {
+  background: radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.06) 0%, transparent 55%), #0B0C0F;
+}
+.ds-preview-scope[data-variant="obsidian-saas"] .ds-surface {
+  background-color: #14161C;
+  border: 1px solid #262934;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.ds-preview-scope[data-variant="obsidian-saas"] .ds-btn-primary {
+  background-color: #F4F5F7;
+  color: #0B0C0F;
+  border-radius: 8px;
+}
+.ds-preview-scope[data-variant="obsidian-saas"] .ds-btn-secondary {
+  background-color: #1B1E26;
+  color: #F4F5F7;
+  border: 1px solid #2E3240;
+  border-radius: 8px;
+}
+.ds-preview-scope[data-variant="obsidian-saas"] .ds-input {
+  background-color: #0F1117;
+  color: #F4F5F7;
+  border: 1px solid #262934;
+  border-radius: 8px;
+}
+
+/* 10. Monolith Studio Folio */
+.ds-preview-scope[data-variant="monolith-folio"] {
+  background-color: #FFFFFF;
+}
+.ds-preview-scope[data-variant="monolith-folio"] .ds-surface {
+  background-color: #F7F7F6;
+  border: 1px solid #E2E2DF;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.ds-preview-scope[data-variant="monolith-folio"] .ds-btn-primary,
+.ds-preview-scope[data-variant="monolith-folio"] .ds-btn-secondary,
+.ds-preview-scope[data-variant="monolith-folio"] .ds-input {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* 11. Cinema Noir Showreel */
+.ds-preview-scope[data-variant="cinema-noir"] {
+  background: radial-gradient(circle at 82% 8%, rgba(245, 183, 59, 0.16) 0%, transparent 48%), #120B08;
+}
+.ds-preview-scope[data-variant="cinema-noir"] .ds-surface {
+  background-color: #1E130E;
+  border: 1px solid #3A261C;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.ds-preview-scope[data-variant="cinema-noir"] .ds-btn-primary {
+  background-color: #F5B73B;
+  color: #120B08;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="cinema-noir"] .ds-btn-secondary {
+  background-color: #2A1B14;
+  color: #F8F2E7;
+  border: 1px solid #4A3124;
+}
+.ds-preview-scope[data-variant="cinema-noir"] .ds-input {
+  background-color: #160D09;
+  color: #F8F2E7;
+  border: 1px solid #3A261C;
+}
+
+/* 12. Sandstone Atelier */
+.ds-preview-scope[data-variant="sandstone-atelier"] {
+  background-color: #F3EFE8;
+}
+.ds-preview-scope[data-variant="sandstone-atelier"] .ds-surface {
+  background-color: #FCFBF8;
+  border: 1px solid #DDD6C9;
+  box-shadow: 0 2px 10px rgba(42, 36, 30, 0.04);
+}
+.ds-preview-scope[data-variant="sandstone-atelier"] .ds-input {
+  background-color: #FFFFFF;
+  border: 1px solid #DDD6C9;
+}
+
+/* 13. Acid Pop Zine */
+.ds-preview-scope[data-variant="acid-zine"] {
+  background-color: #3A0A22;
+  background-image: radial-gradient(rgba(217, 249, 59, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.ds-preview-scope[data-variant="acid-zine"] .ds-surface {
+  background-color: #FAF8F4;
+  color: #141413;
+  border: 2px solid #141413;
+  border-radius: 0px;
+  box-shadow: 4px 4px 0px #141413;
+}
+.ds-preview-scope[data-variant="acid-zine"] .ds-btn-primary {
+  background-color: #D9F93B;
+  color: #141413;
+  border: 2px solid #141413;
+  border-radius: 0px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0px #141413;
+}
+.ds-preview-scope[data-variant="acid-zine"] .ds-btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #141413;
+}
+.ds-preview-scope[data-variant="acid-zine"] .ds-btn-secondary {
+  background-color: #F472B6;
+  color: #141413;
+  border: 2px solid #141413;
+  border-radius: 0px;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="acid-zine"] .ds-input {
+  background-color: #FFFFFF;
+  color: #141413;
+  border: 2px solid #141413;
+  border-radius: 0px;
+}
+
+/* 14. Smoked Prism Glass */
+.ds-preview-scope[data-variant="smoked-glass"] {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 86% 84%, rgba(59, 130, 246, 0.18) 0%, transparent 48%),
+    #0B101B;
+}
+.ds-preview-scope[data-variant="smoked-glass"] .ds-surface {
+  background-color: rgba(20, 27, 45, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.ds-preview-scope[data-variant="smoked-glass"] .ds-btn-primary {
+  background-color: #38BDF8;
+  color: #082F49;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="smoked-glass"] .ds-btn-secondary {
+  background-color: rgba(30, 41, 59, 0.65);
+  color: #F1F5F9;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+}
+.ds-preview-scope[data-variant="smoked-glass"] .ds-input {
+  background-color: rgba(11, 16, 27, 0.78);
+  color: #F1F5F9;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+}
+
+/* 15. Warm Kinetic Agency */
+.ds-preview-scope[data-variant="kinetic-studio"] {
+  background-color: #F5F4EF;
+}
+.ds-preview-scope[data-variant="kinetic-studio"] .ds-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E3DB;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(20, 20, 19, 0.05);
+}
+.ds-preview-scope[data-variant="kinetic-studio"] .ds-btn-primary {
+  background-color: #FF4D1C;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(255, 77, 28, 0.28);
+}
+.ds-preview-scope[data-variant="kinetic-studio"] .ds-btn-secondary {
+  background-color: #141413;
+  color: #FFFFFF;
+  border-color: #141413;
+  border-radius: 9999px;
+}
+.ds-preview-scope[data-variant="kinetic-studio"] .ds-input {
+  background-color: #FAF9F6;
+  border: 1px solid #DCD9CE;
+  border-radius: 12px;
+}
+
+/* 16. CRT Phosphor Terminal */
+.ds-preview-scope[data-variant="phosphor-terminal"] {
+  background-color: #0A0F0C;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(74, 222, 128, 0.04) 0px,
+    rgba(74, 222, 128, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+.ds-preview-scope[data-variant="phosphor-terminal"] .ds-surface {
+  background-color: #111A15;
+  border: 1px solid #253D2F;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.06);
+}
+.ds-preview-scope[data-variant="phosphor-terminal"] .ds-btn-primary {
+  background-color: #F5A623;
+  color: #0A0F0C;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ds-preview-scope[data-variant="phosphor-terminal"] .ds-btn-secondary {
+  background-color: #15231B;
+  color: #4ADE80;
+  border: 1px solid #2B4B38;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+.ds-preview-scope[data-variant="phosphor-terminal"] .ds-input {
+  background-color: #0A0F0C;
+  color: #D9F2E2;
+  border: 1px solid #253D2F;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+
+/* Generic "Before (Generic AI)" comparison baseline */
+.ds-preview-scope[data-variant="generic-ai"] {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+  color: #F8FAFC;
+}
+.ds-preview-scope[data-variant="generic-ai"] .ds-surface {
+  background-color: rgba(30, 41, 59, 0.85);
+  color: #F8FAFC;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.2);
+}
+.ds-preview-scope[data-variant="generic-ai"] .ds-btn-primary {
+  background: linear-gradient(90deg, #6366F1, #A855F7);
+  color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+}
+.ds-preview-scope[data-variant="generic-ai"] .ds-btn-secondary {
+  background-color: rgba(51, 65, 85, 0.7);
+  color: #E2E8F0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+}
+.ds-preview-scope[data-variant="generic-ai"] .ds-input {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #F8FAFC;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
