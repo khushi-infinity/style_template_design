@@ -6,56 +6,64 @@ import { MiniPreview } from './MiniPreview';
 
 interface GalleryCardProps {
   entry: CatalogItem;
+  index: number;
   onOpenPreview: (entry: CatalogItem) => void;
-  onOpenPrompt: (entry: CatalogItem) => void;
 }
 
 export const GalleryCard: React.FC<GalleryCardProps> = ({
   entry,
+  index,
   onOpenPreview,
-  onOpenPrompt,
 }) => {
+  const specimenNumber = String(index + 1).padStart(2, '0');
+
   return (
     <article
       data-testid={`gallery-card-${entry.slug}`}
-      className="group flex flex-col rounded-[18px] border border-[#232323] bg-[#161616] p-2.5 transition-colors duration-150 hover:border-[#3A3A3A] hover:bg-[#191919]"
+      data-tone={entry.tone}
+      data-category={entry.category}
+      className="specimen-card group rounded-[20px] p-3"
     >
-      {/* Top Action Row: Quiet Title + Iconic Off-White "Get prompt" Button */}
-      <div className="flex items-center justify-between gap-2 px-1 pb-2.5">
-        <span className="truncate text-xs font-medium text-[#7A7A7A] transition-colors group-hover:text-[#E5E5E5]">
-          {entry.name}
-        </span>
-
-        <button
-          type="button"
-          onClick={() => onOpenPrompt(entry)}
-          aria-label={`Get prompt for ${entry.name}`}
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-[#F4F3EE] px-3 text-[11px] font-semibold text-[#111111] transition-colors hover:bg-white whitespace-nowrap"
-        >
-          <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.2]" aria-hidden="true" />
-          <span>Get prompt</span>
-        </button>
-      </div>
-
-      {/* Pure Visual Artwork Frame — Zero Metadata Clutter */}
       <button
         type="button"
         onClick={() => onOpenPreview(entry)}
         aria-label={`Inspect ${entry.name}`}
-        className="block w-full overflow-hidden rounded-[12px] border border-[#262626] bg-[#111111] text-left transition-transform duration-200 focus-visible:outline-offset-2"
+        className="block w-full text-left focus-visible:outline-offset-4"
       >
-        {entry.kind === 'template' ? (
-          <TemplateRenderer
-            variant={entry.item.templateVariant}
-            mode="thumbnail"
-          />
-        ) : (
-          <MiniPreview
-            tokens={entry.item.tokens}
-            variant={entry.item.previewVariant}
-            title={entry.item.name}
-          />
-        )}
+        {/* Crisp Recessed Visual Artwork Surface */}
+        <div className="overflow-hidden rounded-[12px] bg-[#161616] ring-1 ring-[#111210]/[0.09]">
+          {entry.kind === 'template' ? (
+            <TemplateRenderer
+              variant={entry.item.templateVariant}
+              mode="thumbnail"
+            />
+          ) : (
+            <MiniPreview
+              tokens={entry.item.tokens}
+              variant={entry.item.previewVariant}
+              title={entry.item.name}
+            />
+          )}
+        </div>
+
+        {/* Minimalist Physical Cardstock Footer Strip */}
+        <div className="flex items-center justify-between gap-3 px-1 pt-3 pb-0.5">
+          <div className="flex min-w-0 items-baseline gap-2.5">
+            <span className="font-mono text-[11px] font-medium tabular-nums text-[#8A8D84]">
+              {specimenNumber}
+            </span>
+            <h2 className="truncate text-[13.5px] font-semibold tracking-tight text-[#111210] transition-colors group-hover:text-[#2B4EFF]">
+              {entry.name}
+            </h2>
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E4E6DF] bg-[#F7F8F5] text-[#63665E] transition-colors duration-150 group-hover:border-[#2B4EFF] group-hover:bg-[#2B4EFF] group-hover:text-white"
+          >
+            <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.1]" />
+          </span>
+        </div>
       </button>
     </article>
   );

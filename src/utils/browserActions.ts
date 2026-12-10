@@ -1,3 +1,5 @@
+import { sanitizeDownloadFilename } from './security';
+
 export async function copyTextToClipboard(text: string): Promise<boolean> {
   if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
     try {
@@ -25,11 +27,13 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 export function triggerMarkdownDownload(filename: string, content: string): void {
+  const safeName = sanitizeDownloadFilename(filename);
   const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = filename;
+  link.download = safeName;
+  link.rel = 'noopener noreferrer';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
