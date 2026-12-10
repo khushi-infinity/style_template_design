@@ -1,4 +1,5 @@
 export type SkillCategory =
+  | 'Experimental'
   | 'Tactile'
   | 'Editorial'
   | 'Retro'

@@ -11,10 +11,10 @@ import {
   spreadForVisualDiversity,
 } from './catalogUtils';
 
-test('unified catalog combines all 8 website templates and 16 design styles (24 items)', () => {
+test('unified catalog combines all 12 website templates and 22 design styles (34 items)', () => {
   const catalog = buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS);
-  assert.equal(catalog.length, 24);
-  assert.equal(new Set(catalog.map((c) => c.id)).size, 24);
+  assert.equal(catalog.length, 34);
+  assert.equal(new Set(catalog.map((c) => c.id)).size, 34);
 
   for (const cat of UNIFIED_CATEGORIES) {
     if (cat === 'All') continue;
@@ -46,16 +46,16 @@ test('spreadForVisualDiversity keeps adjacent horizontal and vertical cards dist
     }
   }
   assert.equal(horizontalCategoryMatches, 0, 'No two adjacent cards share the same category');
-  // At least 85% of horizontal transitions contrast in tone (given finite light/dark ratio)
+  // At least 90% of horizontal transitions contrast in tone
   assert.ok(
     horizontalToneMatches <= 2,
     `Expected <= 2 horizontal same-tone pairs, got ${horizontalToneMatches}`
   );
 
-  // Seeded remix produces a distinct valid ordering with all 24 unique items preserved
+  // Seeded remix produces a distinct valid ordering with all 34 unique items preserved
   const remixed = spreadForVisualDiversity(catalog, 3, 7);
-  assert.equal(remixed.length, 24);
-  assert.equal(new Set(remixed.map((c) => c.id)).size, 24);
+  assert.equal(remixed.length, 34);
+  assert.equal(new Set(remixed.map((c) => c.id)).size, 34);
   assert.notDeepEqual(
     spread3.map((c) => c.id),
     remixed.map((c) => c.id)
@@ -70,6 +70,14 @@ test('classifyHexTone accurately distinguishes dark, light, and vivid palettes',
 
 test('filterCatalogItems filters by mode, category, search query, and sort order', () => {
   const catalog = buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS);
+
+  const experimental = filterCatalogItems(catalog, {
+    mode: 'all',
+    category: 'Experimental',
+    query: '',
+    sortBy: 'curated',
+  });
+  assert.equal(experimental.length, 10);
 
   const agency = filterCatalogItems(catalog, {
     mode: 'all',

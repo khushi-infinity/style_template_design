@@ -569,6 +569,226 @@
   font-family: var(--font-mono);
 }
 
+/* 17. Thermal Infrared Scan */
+.ds-preview-scope[data-variant="thermal-infrared"] {
+  background:
+    radial-gradient(circle at 76% 28%, rgba(255, 230, 77, 0.85) 0%, rgba(255, 107, 0, 0.72) 18%, rgba(225, 29, 116, 0.52) 38%, rgba(91, 16, 125, 0.35) 58%, transparent 78%),
+    radial-gradient(circle at 18% 82%, rgba(225, 29, 116, 0.35) 0%, transparent 45%),
+    #0C0420;
+}
+.ds-preview-scope[data-variant="thermal-infrared"] .ds-surface {
+  background-color: rgba(18, 8, 38, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 107, 0, 0.58);
+  border-radius: 4px;
+  box-shadow: 0 0 24px rgba(225, 29, 116, 0.28);
+}
+.ds-preview-scope[data-variant="thermal-infrared"] .ds-btn-primary {
+  background-color: #FFE64D;
+  color: #0C0420;
+  border: 1px solid #FF6B00;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+.ds-preview-scope[data-variant="thermal-infrared"] .ds-btn-secondary {
+  background-color: rgba(91, 16, 125, 0.65);
+  color: #FFF7D6;
+  border: 1px solid rgba(255, 107, 0, 0.5);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+.ds-preview-scope[data-variant="thermal-infrared"] .ds-input {
+  background-color: rgba(12, 4, 32, 0.85);
+  color: #FFF7D6;
+  border: 1px solid rgba(255, 107, 0, 0.55);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+/* 18. Liquid Chrome Y2K */
+.ds-preview-scope[data-variant="liquid-chrome"] {
+  background:
+    linear-gradient(135deg, #EEF2F7 0%, #CBD5E1 26%, #FFFFFF 48%, #B6C2D4 72%, #E8EEF6 100%);
+}
+.ds-preview-scope[data-variant="liquid-chrome"] .ds-surface {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 52%, #F8FAFC 100%);
+  border: 1.5px solid #94A3B8;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(100, 116, 139, 0.25),
+    0 10px 22px rgba(15, 23, 42, 0.12);
+}
+.ds-preview-scope[data-variant="liquid-chrome"] .ds-btn-primary {
+  background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 55%, #1E40AF 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  border: 1px solid #1E3A8A;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    0 4px 12px rgba(29, 78, 216, 0.35);
+}
+.ds-preview-scope[data-variant="liquid-chrome"] .ds-btn-secondary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+  color: #0F172A;
+  border: 1px solid #94A3B8;
+  border-radius: 9999px;
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+.ds-preview-scope[data-variant="liquid-chrome"] .ds-input {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #94A3B8;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08);
+}
+
+/* 19. Risograph Overprint */
+.ds-preview-scope[data-variant="risograph-overprint"] {
+  background-color: #FBF7EE;
+  background-image:
+    radial-gradient(rgba(0, 120, 191, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 72, 176, 0.12) 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+.ds-preview-scope[data-variant="risograph-overprint"] .ds-surface {
+  background-color: #FFFFFF;
+  border: 1.5px solid #0078BF;
+  border-radius: 2px;
+  box-shadow: 5px 5px 0px rgba(255, 72, 176, 0.85);
+}
+.ds-preview-scope[data-variant="risograph-overprint"] .ds-btn-primary {
+  background-color: #0078BF;
+  color: #FFFFFF;
+  border: 1.5px solid #1E1B4B;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0px #FF48B0;
+}
+.ds-preview-scope[data-variant="risograph-overprint"] .ds-btn-secondary {
+  background-color: #FFE800;
+  color: #1E1B4B;
+  border: 1.5px solid #1E1B4B;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0px #0078BF;
+}
+.ds-preview-scope[data-variant="risograph-overprint"] .ds-input {
+  background-color: #FFFDF8;
+  color: #1E1B4B;
+  border: 1.5px solid #0078BF;
+  border-radius: 2px;
+}
+
+/* 20. Blueprint Architectural CAD */
+.ds-preview-scope[data-variant="architectural-blueprint"] {
+  background-color: #0B3D91;
+  background-image:
+    linear-gradient(to right, rgba(240, 247, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 247, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(to right, rgba(240, 247, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 247, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 8px 8px, 8px 8px;
+}
+.ds-preview-scope[data-variant="architectural-blueprint"] .ds-surface {
+  background-color: rgba(8, 46, 111, 0.78);
+  border: 1px solid rgba(240, 247, 255, 0.55);
+  border-radius: 0px;
+  box-shadow: none;
+}
+.ds-preview-scope[data-variant="architectural-blueprint"] .ds-btn-primary {
+  background-color: #F0F7FF;
+  color: #0B3D91;
+  border: 1px solid #F0F7FF;
+  border-radius: 0px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="architectural-blueprint"] .ds-btn-secondary {
+  background-color: transparent;
+  color: #F0F7FF;
+  border: 1px dashed rgba(240, 247, 255, 0.65);
+  border-radius: 0px;
+  font-family: var(--font-mono);
+}
+.ds-preview-scope[data-variant="architectural-blueprint"] .ds-input {
+  background-color: rgba(6, 36, 88, 0.75);
+  color: #F0F7FF;
+  border: 1px solid rgba(240, 247, 255, 0.55);
+  border-radius: 0px;
+  font-family: var(--font-mono);
+}
+
+/* 21. Bioluminescent Deep Sea */
+.ds-preview-scope[data-variant="bioluminescent-abyss"] {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(0, 245, 212, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 82% 76%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+    #030914;
+}
+.ds-preview-scope[data-variant="bioluminescent-abyss"] .ds-surface {
+  background-color: rgba(8, 24, 44, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 245, 212, 0.32);
+  border-radius: 24px;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(0, 245, 212, 0.28);
+}
+.ds-preview-scope[data-variant="bioluminescent-abyss"] .ds-btn-primary {
+  background-color: #00F5D4;
+  color: #030914;
+  border-radius: 9999px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 245, 212, 0.35);
+}
+.ds-preview-scope[data-variant="bioluminescent-abyss"] .ds-btn-secondary {
+  background-color: rgba(14, 165, 233, 0.16);
+  color: #E6FFFA;
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  border-radius: 9999px;
+}
+.ds-preview-scope[data-variant="bioluminescent-abyss"] .ds-input {
+  background-color: rgba(3, 9, 20, 0.8);
+  color: #E6FFFA;
+  border: 1px solid rgba(0, 245, 212, 0.32);
+  border-radius: 14px;
+}
+
+/* 22. Paper Cutout Collage */
+.ds-preview-scope[data-variant="paper-cutout-collage"] {
+  background-color: #F4ECE0;
+  background-image: radial-gradient(rgba(29, 53, 87, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.ds-preview-scope[data-variant="paper-cutout-collage"] .ds-surface {
+  background-color: #FFFDF8;
+  border: 1.5px solid #D5C7B2;
+  border-radius: 3px;
+  box-shadow: 4px 6px 0px rgba(29, 53, 87, 0.16);
+}
+.ds-preview-scope[data-variant="paper-cutout-collage"] .ds-btn-primary {
+  background-color: #E63946;
+  color: #FFFFFF;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0px #1D3557;
+}
+.ds-preview-scope[data-variant="paper-cutout-collage"] .ds-btn-secondary {
+  background-color: #F4A261;
+  color: #1D3557;
+  border: 1.5px solid #1D3557;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.ds-preview-scope[data-variant="paper-cutout-collage"] .ds-input {
+  background-color: #FFFFFF;
+  color: #1D3557;
+  border: 1.5px solid #1D3557;
+  border-radius: 2px;
+}
+
 /* Generic "Before (Generic AI)" comparison baseline */
 .ds-preview-scope[data-variant="generic-ai"] {
   background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);

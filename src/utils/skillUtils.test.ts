@@ -9,8 +9,8 @@ import {
 } from './skillUtils';
 import { DesignSkill } from '../types/skill';
 
-test('seed catalog contains 16 unique complete design styles with valid palettes and zero fabricated authors', () => {
-  assert.equal(SEED_SKILLS.length, 16);
+test('seed catalog contains 22 unique complete design styles with valid palettes and zero fabricated authors', () => {
+  assert.equal(SEED_SKILLS.length, 22);
   const slugs = new Set(SEED_SKILLS.map((s) => s.slug));
   assert.equal(slugs.size, SEED_SKILLS.length);
 
@@ -27,7 +27,7 @@ test('seed catalog contains 16 unique complete design styles with valid palettes
     }
   }
 
-  for (const cat of ['Tactile', 'Editorial', 'Retro', 'Minimal', 'Brutalist', 'Glass']) {
+  for (const cat of ['Experimental', 'Tactile', 'Editorial', 'Retro', 'Minimal', 'Brutalist', 'Glass']) {
     assert.ok((categoryCounts[cat] ?? 0) >= 2, `${cat} has at least 2 curated styles`);
   }
 });

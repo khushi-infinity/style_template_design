@@ -3,6 +3,7 @@ import { TemplateCategory, WebsiteTemplate } from '../types/template';
 
 export const TEMPLATE_CATEGORIES: readonly ('All' | TemplateCategory)[] = [
   'All',
+  'Experimental',
   'SaaS & AI',
   'Portfolio',
   'Agency',

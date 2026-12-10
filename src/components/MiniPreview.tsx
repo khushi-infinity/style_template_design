@@ -645,6 +645,232 @@ export const MiniPreview: React.FC<MiniPreviewProps> = ({
     );
   }
 
+  if (variant === 'thermal-infrared') {
+    return (
+      <div
+        className="ds-preview-scope flex aspect-[16/10] w-full flex-col justify-between p-4 select-none"
+        data-variant="thermal-infrared"
+        style={scopeStyle}
+      >
+        <div className="flex items-center justify-between font-mono text-[9px] text-[#FFF7D6]">
+          <span className="border border-[#FF6B00]/70 bg-[#0C0420]/70 px-1.5 py-0.5 font-bold">
+            FLIR · +94.2°C
+          </span>
+          <span className="tabular-nums text-[#FFE64D]">[ 37.7°N ]</span>
+        </div>
+
+        <div className="ds-surface p-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[9px] text-[#C4A5E8]">CORE SIGNATURE</p>
+              <p className="font-mono text-sm font-bold tabular-nums text-[#FFE64D]">
+                PEAK 368 K
+              </p>
+            </div>
+            <span className="ds-btn-primary px-2.5 py-1 text-[9px]">SCAN</span>
+          </div>
+          <div
+            className="mt-2.5 h-2 w-full rounded-[2px]"
+            style={{
+              background:
+                'linear-gradient(90deg, #0C0420 0%, #5B107D 28%, #E11D74 55%, #FF6B00 78%, #FFE64D 100%)',
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'liquid-chrome') {
+    return (
+      <div
+        className="ds-preview-scope flex aspect-[16/10] w-full flex-col justify-between p-4 select-none"
+        data-variant="liquid-chrome"
+        style={scopeStyle}
+      >
+        <div className="flex items-center justify-between">
+          <span className="ds-display text-xs font-extrabold italic tracking-tight text-[#0F172A]">
+            ✦ CHROME 2000
+          </span>
+          <span className="rounded-full border border-[#94A3B8] bg-white/80 px-2 py-0.5 font-mono text-[9px] font-bold text-[#1D4ED8]">
+            MD-04
+          </span>
+        </div>
+
+        <div className="ds-surface p-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="ds-muted font-mono text-[9px]">ALLOY SPECULAR</p>
+              <p className="ds-display mt-0.5 text-sm font-extrabold tracking-tight text-[#0F172A]">
+                Liquid Silver
+              </p>
+            </div>
+            <div className="flex gap-1.5">
+              <span className="ds-btn-secondary px-2.5 py-1 text-[9px] font-bold">
+                SYNC
+              </span>
+              <span className="ds-btn-primary px-3 py-1 text-[9px] font-bold">
+                PLAY
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'risograph-overprint') {
+    return (
+      <div
+        className="ds-preview-scope flex aspect-[16/10] w-full flex-col justify-between p-4 select-none"
+        data-variant="risograph-overprint"
+        style={scopeStyle}
+      >
+        <div className="flex items-center justify-between font-mono text-[9px] font-bold text-[#0078BF]">
+          <span>+ DRUM 01/02</span>
+          <div className="flex items-center">
+            <span className="h-3.5 w-3.5 rounded-full bg-[#FF48B0] mix-blend-multiply" />
+            <span className="-ml-1.5 h-3.5 w-3.5 rounded-full bg-[#0078BF] mix-blend-multiply" />
+            <span className="-ml-1.5 h-3.5 w-3.5 rounded-full bg-[#FFE800] mix-blend-multiply" />
+          </div>
+        </div>
+
+        <div className="ds-surface p-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="ds-display text-sm font-bold leading-tight text-[#1E1B4B]">
+                Soy Ink Press
+              </p>
+              <p className="ds-muted mt-0.5 font-mono text-[9px]">
+                300 DPI · OVERPRINT
+              </p>
+            </div>
+            <span className="ds-btn-primary px-2.5 py-1 font-mono text-[9px] font-bold">
+              PRINT
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'architectural-blueprint') {
+    return (
+      <div
+        className="ds-preview-scope flex aspect-[16/10] w-full flex-col justify-between p-4 select-none"
+        data-variant="architectural-blueprint"
+        style={scopeStyle}
+      >
+        <div className="flex items-center justify-between font-mono text-[9px] text-[#F0F7FF]">
+          <span>SHEET A-04 · CAD</span>
+          <span className="tabular-nums text-[#7DD3FC]">← 420 MM →</span>
+        </div>
+
+        <div className="ds-surface flex items-center justify-between gap-3 p-3">
+          <div className="flex items-center gap-2.5">
+            <svg viewBox="0 0 44 44" className="h-10 w-10 shrink-0" aria-hidden="true">
+              <polygon
+                points="22,4 40,14 40,32 22,42 4,32 4,14"
+                fill="none"
+                stroke="#F0F7FF"
+                strokeWidth="1.5"
+              />
+              <polyline
+                points="4,14 22,24 40,14"
+                fill="none"
+                stroke="#7DD3FC"
+                strokeWidth="1.2"
+              />
+              <line x1="22" y1="24" x2="22" y2="42" stroke="#7DD3FC" strokeWidth="1.2" />
+            </svg>
+            <div>
+              <p className="font-mono text-xs font-bold text-[#F0F7FF]">
+                TRUSS ELEVATION
+              </p>
+              <p className="font-mono text-[9px] text-[#A8CCFF]">SCALE 1:50</p>
+            </div>
+          </div>
+          <span className="ds-btn-primary px-2.5 py-1 text-[9px]">SPEC</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'bioluminescent-abyss') {
+    return (
+      <div
+        className="ds-preview-scope flex aspect-[16/10] w-full flex-col justify-between p-4 select-none"
+        data-variant="bioluminescent-abyss"
+        style={scopeStyle}
+      >
+        <div className="flex items-center justify-between">
+          <span className="ds-display text-xs font-medium text-[#E6FFFA]">
+            Abyssal Flora
+          </span>
+          <span className="font-mono text-[9px] tabular-nums text-[#00F5D4]">
+            -3,840 M
+          </span>
+        </div>
+
+        <div className="ds-surface p-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="ds-muted text-[9px]">Bioluminescence</p>
+              <p className="ds-display mt-0.5 text-sm font-medium text-[#E6FFFA]">
+                Aurelia Pulse
+              </p>
+            </div>
+            <span className="ds-btn-primary px-3 py-1 text-[10px]">
+              Observe
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'paper-cutout-collage') {
+    return (
+      <div
+        className="ds-preview-scope flex aspect-[16/10] w-full flex-col justify-between p-4 select-none"
+        data-variant="paper-cutout-collage"
+        style={scopeStyle}
+      >
+        <div className="flex items-center justify-between">
+          <span className="inline-block -rotate-2 bg-[#1D3557] px-2 py-0.5 font-mono text-[9px] font-bold text-[#FFFDF8]">
+            CUTOUT #07
+          </span>
+          <div className="flex items-center gap-1">
+            <span className="h-3.5 w-3.5 rounded-full bg-[#E63946]" />
+            <span className="h-3.5 w-3.5 rotate-12 bg-[#F4A261]" />
+          </div>
+        </div>
+
+        <div className="relative">
+          {/* Masking Tape Tab */}
+          <span
+            aria-hidden="true"
+            className="absolute -top-2 left-1/2 z-10 h-3 w-12 -translate-x-1/2 -rotate-3"
+            style={{ backgroundColor: 'rgba(244, 162, 97, 0.7)' }}
+          />
+          <div className="ds-surface -rotate-1 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="ds-display text-sm font-bold text-[#1D3557]">
+                  Studio Scrapbook
+                </p>
+                <p className="ds-muted text-[10px]">Gouache &amp; Kraft</p>
+              </div>
+              <span className="ds-btn-primary px-2.5 py-1 text-[9px] font-bold">
+                PIN IT
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // Custom / User-Submitted Preview using live tokens
   return (
     <div

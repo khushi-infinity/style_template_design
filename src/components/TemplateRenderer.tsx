@@ -46,6 +46,18 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   const [reservationConfirmed, setReservationConfirmed] = useState<boolean>(false);
   const [motionTrack, setMotionTrack] = useState<'motion' | 'webgl' | 'brand'>('motion');
   const [solsticeCase, setSolsticeCase] = useState<number>(0);
+  // Experimental template interactive states
+  const [activeOsApp, setActiveOsApp] = useState<'readme' | 'synth' | 'credits'>('readme');
+  const [beatSteps, setBeatSteps] = useState<boolean[]>([
+    true, false, true, false, true, true, false, true,
+  ]);
+  const [synthPatch, setSynthPatch] = useState<'sub' | 'acid' | 'glitch'>('acid');
+  const [orbitPhase, setOrbitPhase] = useState<'ascent' | 'leo' | 'lunar'>('leo');
+  const [capsuleIdx, setCapsuleIdx] = useState<number>(0);
+
+  const toggleBeatStep = (idx: number) => {
+    setBeatSteps((prev) => prev.map((v, i) => (i === idx ? !v : v)));
+  };
 
   const toggleEssay = (id: string) => {
     setSavedEssays((prev) =>
@@ -1502,6 +1514,798 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
         );
       }
 
+      if (variant === 'aether-desktop-os') {
+        const osApps = {
+          readme: {
+            title: 'PORTFOLIO_98.EXE',
+            heading: 'Aether Creative Labs — Build 98.4',
+            body: 'We craft playful desktop-grade web worlds, custom shaders, and unforgettable product launches disguised as nostalgic software.',
+            stats: [
+              { k: 'DISK FREE', v: '640 KB' },
+              { k: 'SHIPPED', v: '38 APPS' },
+              { k: 'UPTIME', v: '99.94%' },
+            ],
+          },
+          synth: {
+            title: 'WAVETABLE_PLAYER.EXE',
+            heading: 'Stereo Patch Engine — 44.1 kHz',
+            body: 'Zero-latency WebAudio synthesizer and tactile mixer widgets built for musicians, indie labels, and browser instruments.',
+            stats: [
+              { k: 'VOICES', v: '16 POLY' },
+              { k: 'BITRATE', v: '16-BIT' },
+              { k: 'BUFFER', v: '2.4 MS' },
+            ],
+          },
+          credits: {
+            title: 'DIRECT_LINE.TXT',
+            heading: 'Book a Custom OS Experience',
+            body: 'Available for Q3/Q4 interactive launches, music releases, and flagship creative engineering sprints worldwide.',
+            stats: [
+              { k: 'RESPONSE', v: '< 24 HRS' },
+              { k: 'FORMAT', v: 'REACT/GL' },
+              { k: 'LICENSE', v: 'MIT' },
+            ],
+          },
+        }[activeOsApp];
+
+        return (
+          <div
+            className="flex min-h-full w-full flex-col justify-between bg-[#008080] text-[#111111]"
+            style={{ fontFamily: '"JetBrains Mono", monospace' }}
+          >
+            {/* Desktop Canvas */}
+            <div className="p-5 sm:p-7">
+              <div
+                className={`mx-auto grid max-w-4xl gap-5 ${
+                  isMobile ? 'grid-cols-1' : 'grid-cols-12'
+                }`}
+              >
+                {/* Left Desktop Shortcut Icons */}
+                {!isMobile && (
+                  <div className="col-span-2 flex flex-col gap-4 pt-1 text-center text-[10px] font-bold text-white">
+                    {[
+                      { id: 'readme' as const, label: 'README.EXE', color: '#FFE600' },
+                      { id: 'synth' as const, label: 'SYNTH.WAV', color: '#FF0080' },
+                      { id: 'credits' as const, label: 'CONTACT.TXT', color: '#00E5FF' },
+                    ].map((icon) =>
+                      isFull ? (
+                        <button
+                          key={icon.id}
+                          type="button"
+                          onClick={() => setActiveOsApp(icon.id)}
+                          className="flex flex-col items-center gap-1.5 text-center"
+                        >
+                          <span
+                            className="flex h-10 w-10 items-center justify-center border-2 border-black text-xs text-black"
+                            style={{
+                              backgroundColor: icon.color,
+                              boxShadow: 'inset 2px 2px 0 #FFFFFF, 2px 2px 0 #000000',
+                            }}
+                          >
+                            ■
+                          </span>
+                          <span className="bg-[#000080]/80 px-1 py-0.5 text-[9px]">
+                            {icon.label}
+                          </span>
+                        </button>
+                      ) : (
+                        <div key={icon.id} className="flex flex-col items-center gap-1.5">
+                          <span
+                            className="flex h-10 w-10 items-center justify-center border-2 border-black text-xs text-black"
+                            style={{
+                              backgroundColor: icon.color,
+                              boxShadow: 'inset 2px 2px 0 #FFFFFF, 2px 2px 0 #000000',
+                            }}
+                          >
+                            ■
+                          </span>
+                          <span className="bg-[#000080]/80 px-1 py-0.5 text-[9px]">
+                            {icon.label}
+                          </span>
+                        </div>
+                      )
+                    )}
+                  </div>
+                )}
+
+                {/* Main Beveled Application Window */}
+                <div className={isMobile ? '' : 'col-span-10'}>
+                  <div
+                    className="bg-[#C0C0C0] p-1"
+                    style={{
+                      boxShadow:
+                        'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040, 4px 4px 0 rgba(0,0,0,0.35)',
+                    }}
+                  >
+                    {/* Navy Titlebar */}
+                    <div className="flex items-center justify-between bg-[#000080] px-2.5 py-1.5 text-white">
+                      <span className="text-xs font-bold tracking-tight">
+                        {osApps.title}
+                      </span>
+                      <div className="flex items-center gap-1 text-[10px] font-bold text-black">
+                        {['_', '□', '×'].map((sym) => (
+                          <span
+                            key={sym}
+                            className="flex h-4 w-4 items-center justify-center bg-[#C0C0C0]"
+                            style={{
+                              boxShadow:
+                                'inset 1.5px 1.5px 0 #FFFFFF, inset -1.5px -1.5px 0 #404040',
+                            }}
+                          >
+                            {sym}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Menu Ribbon */}
+                    <div className="flex items-center gap-4 border-b border-[#808080] px-2.5 py-1 text-[11px]">
+                      <span>File</span>
+                      <span>Edit</span>
+                      <span>View</span>
+                      <span>Help</span>
+                    </div>
+
+                    {/* Inset White Document Body */}
+                    <div
+                      className="m-2 bg-[#FFFFFF] p-5"
+                      style={{
+                        boxShadow:
+                          'inset 2px 2px 0 #404040, inset -2px -2px 0 #DFDFDF',
+                      }}
+                    >
+                      <span className="inline-block bg-[#FF0080] px-2 py-0.5 text-[10px] font-bold text-white">
+                        SYSTEM READY · EDITION 98
+                      </span>
+                      <h1
+                        className={`mt-3 font-bold leading-tight text-[#111111] ${
+                          isMobile ? 'text-xl' : 'text-3xl'
+                        }`}
+                      >
+                        {osApps.heading}
+                      </h1>
+                      <p className="mt-3 max-w-xl text-xs leading-relaxed text-[#333333]">
+                        {osApps.body}
+                      </p>
+
+                      {/* Stat Bevel Row */}
+                      <div className="mt-5 grid grid-cols-3 gap-2.5">
+                        {osApps.stats.map((st) => (
+                          <div
+                            key={st.k}
+                            className="bg-[#EFEFEF] p-2.5"
+                            style={{
+                              boxShadow:
+                                'inset 1.5px 1.5px 0 #808080, inset -1.5px -1.5px 0 #FFFFFF',
+                            }}
+                          >
+                            <p className="text-[9px] text-[#555555]">{st.k}</p>
+                            <p className="mt-1 text-sm font-bold tabular-nums text-[#000080]">
+                              {st.v}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                        <span
+                          className="bg-[#C0C0C0] px-4 py-1.5 text-xs font-bold text-black"
+                          style={{
+                            boxShadow:
+                              'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040',
+                          }}
+                        >
+                          Launch Demo.exe
+                        </span>
+                        <span className="text-[11px] text-[#555555]">
+                          Press taskbar tabs below to switch programs
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Secondary Floating Mini Inspector Window */}
+                  <div
+                    className="mt-4 ml-auto max-w-md bg-[#C0C0C0] p-1"
+                    style={{
+                      boxShadow:
+                        'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040, 4px 4px 0 rgba(0,0,0,0.35)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between bg-[#FF0080] px-2.5 py-1 text-[10px] font-bold text-white">
+                      <span>MIDI_MONITOR.DLL</span>
+                      <span>128 BPM</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 bg-[#111111] p-3 text-[11px] text-[#00FF9D]">
+                      <span>CH 01 // SAW LEAD</span>
+                      <div className="flex items-end gap-1">
+                        {[10, 18, 14, 22, 16, 20, 12, 19].map((h, i) => (
+                          <span
+                            key={i}
+                            className="w-2 bg-[#00FF9D]"
+                            style={{ height: `${h}px` }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Classic Bottom Taskbar */}
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 bg-[#C0C0C0] px-2.5 py-1.5"
+              style={{ boxShadow: 'inset 0 2px 0 #FFFFFF' }}
+            >
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="bg-[#C0C0C0] px-2.5 py-1 text-xs font-extrabold text-black"
+                  style={{
+                    boxShadow:
+                      'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040',
+                  }}
+                >
+                  Start
+                </span>
+                {(
+                  [
+                    { id: 'readme', label: 'Portfolio.exe' },
+                    { id: 'synth', label: 'Synth.wav' },
+                    { id: 'credits', label: 'Contact.txt' },
+                  ] as const
+                ).map((tab) =>
+                  isFull ? (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveOsApp(tab.id)}
+                      className={`px-2.5 py-1 text-[11px] font-bold ${
+                        activeOsApp === tab.id
+                          ? 'bg-[#DFDFDF] text-[#000080]'
+                          : 'bg-[#C0C0C0] text-[#111111]'
+                      }`}
+                      style={{
+                        boxShadow:
+                          activeOsApp === tab.id
+                            ? 'inset 2px 2px 0 #404040, inset -2px -2px 0 #FFFFFF'
+                            : 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040',
+                      }}
+                    >
+                      {tab.label}
+                    </button>
+                  ) : (
+                    <span
+                      key={tab.id}
+                      className={`px-2.5 py-1 text-[11px] font-bold ${
+                        activeOsApp === tab.id
+                          ? 'bg-[#DFDFDF] text-[#000080]'
+                          : 'bg-[#C0C0C0] text-[#111111]'
+                      }`}
+                      style={{
+                        boxShadow:
+                          activeOsApp === tab.id
+                            ? 'inset 2px 2px 0 #404040, inset -2px -2px 0 #FFFFFF'
+                            : 'inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040',
+                      }}
+                    >
+                      {tab.label}
+                    </span>
+                  )
+                )}
+              </div>
+              <span
+                className="bg-[#C0C0C0] px-2.5 py-1 text-[11px] font-bold tabular-nums"
+                style={{
+                  boxShadow: 'inset 1.5px 1.5px 0 #808080, inset -1.5px -1.5px 0 #FFFFFF',
+                }}
+              >
+                04:20 PM
+              </span>
+            </div>
+          </div>
+        );
+      }
+
+      if (variant === 'hyperballistic-synth') {
+        const patchSpecs = {
+          sub: { name: 'SUB BASS MONOLITH', cutoff: '112 Hz', drive: '+14 dB', poly: 'Mono' },
+          acid: { name: 'ACID 303 SQUELCH', cutoff: '1.84 kHz', drive: '+22 dB', poly: 'Mono' },
+          glitch: { name: 'GLITCH PERC MATRIX', cutoff: '4.60 kHz', drive: '+18 dB', poly: '8-Voice' },
+        }[synthPatch];
+
+        return (
+          <div
+            className="min-h-full w-full bg-[#C8FF00] text-[#0A0A0A]"
+            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+          >
+            {/* Diagonal Hazard Stripe Bar */}
+            <div
+              className="h-3 w-full border-b-2 border-[#0A0A0A]"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(-45deg, #0A0A0A 0px, #0A0A0A 10px, #C8FF00 10px, #C8FF00 20px)',
+              }}
+            />
+
+            {/* Brutalist Top Nav */}
+            <div className="flex items-center justify-between border-b-2 border-[#0A0A0A] px-6 py-3.5">
+              <span className="font-mono text-xs font-extrabold tracking-widest uppercase">
+                HYPERBALLISTIC // 01
+              </span>
+              {!isMobile && (
+                <div className="flex items-center gap-6 font-mono text-[11px] font-bold uppercase">
+                  <span>Engine</span>
+                  <span>Sequencer</span>
+                  <span>Eurorack</span>
+                </div>
+              )}
+              <span className="border-2 border-[#0A0A0A] bg-[#FF3B00] px-3.5 py-1 font-mono text-xs font-extrabold text-white">
+                ORDER $490
+              </span>
+            </div>
+
+            {/* Rave Poster Hero */}
+            <div className="mx-auto max-w-4xl px-6 py-8">
+              <div className="border-2 border-[#0A0A0A] bg-[#0A0A0A] p-6 text-[#C8FF00]">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#F4F4F0]">
+                  <span>BERLIN HARDWARE LAB · MK-IV</span>
+                  <span className="bg-[#FF3B00] px-2 py-0.5 font-bold text-white">
+                    140.0 BPM
+                  </span>
+                </div>
+                <h1
+                  className={`mt-4 font-extrabold uppercase tracking-[-0.055em] leading-[0.86] text-[#C8FF00] ${
+                    isMobile ? 'text-4xl' : 'text-[66px]'
+                  }`}
+                >
+                  HYPER
+                  <br />
+                  BALLISTIC
+                </h1>
+                <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-[#262626] pt-4">
+                  <p className="max-w-md text-xs leading-relaxed text-[#F4F4F0]">
+                    Analog acid wavefolder and 8-step performance drum machine
+                    housed in milled powder-coated steel.
+                  </p>
+                  <span className="bg-[#C8FF00] px-4 py-2 font-mono text-xs font-extrabold text-[#0A0A0A]">
+                    AUDITION PATCHES →
+                  </span>
+                </div>
+              </div>
+
+              {/* Interactive 8-Step Sequencer */}
+              <div className="mt-5 border-2 border-[#0A0A0A] bg-[#F4F4F0] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-extrabold uppercase">
+                    LIVE 8-STEP PATTERN MATRIX ({beatSteps.filter(Boolean).length}/8 ACTIVE)
+                  </span>
+                  <div className="flex gap-1.5 font-mono text-[10px]">
+                    {(
+                      [
+                        { id: 'sub', label: 'SUB BASS' },
+                        { id: 'acid', label: 'ACID 303' },
+                        { id: 'glitch', label: 'GLITCH' },
+                      ] as const
+                    ).map((p) =>
+                      isFull ? (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setSynthPatch(p.id)}
+                          className={`border-2 border-[#0A0A0A] px-2.5 py-1 font-bold ${
+                            synthPatch === p.id
+                              ? 'bg-[#0A0A0A] text-[#C8FF00]'
+                              : 'bg-white text-[#0A0A0A]'
+                          }`}
+                        >
+                          {p.label}
+                        </button>
+                      ) : (
+                        <span
+                          key={p.id}
+                          className={`border-2 border-[#0A0A0A] px-2.5 py-1 font-bold ${
+                            synthPatch === p.id
+                              ? 'bg-[#0A0A0A] text-[#C8FF00]'
+                              : 'bg-white text-[#0A0A0A]'
+                          }`}
+                        >
+                          {p.label}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-8 gap-2">
+                  {beatSteps.map((active, idx) =>
+                    isFull ? (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => toggleBeatStep(idx)}
+                        aria-pressed={active}
+                        className={`flex h-12 flex-col items-center justify-center border-2 border-[#0A0A0A] font-mono text-xs font-extrabold transition-colors ${
+                          active
+                            ? 'bg-[#FF3B00] text-white'
+                            : 'bg-white text-[#0A0A0A] hover:bg-[#C8FF00]'
+                        }`}
+                      >
+                        <span>0{idx + 1}</span>
+                      </button>
+                    ) : (
+                      <div
+                        key={idx}
+                        className={`flex h-12 flex-col items-center justify-center border-2 border-[#0A0A0A] font-mono text-xs font-extrabold ${
+                          active
+                            ? 'bg-[#FF3B00] text-white'
+                            : 'bg-white text-[#0A0A0A]'
+                        }`}
+                      >
+                        <span>0{idx + 1}</span>
+                      </div>
+                    )
+                  )}
+                </div>
+
+                {/* Patch Readout */}
+                <div className="mt-4 grid grid-cols-3 gap-2 border-t-2 border-[#0A0A0A] pt-3 font-mono text-xs tabular-nums">
+                  <div>
+                    <p className="text-[10px] text-[#525252]">PATCH</p>
+                    <p className="font-bold">{patchSpecs.name}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-[#525252]">FILTER CUTOFF</p>
+                    <p className="font-bold">{patchSpecs.cutoff}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-[#525252]">ANALOG DRIVE</p>
+                    <p className="font-bold text-[#FF3B00]">{patchSpecs.drive}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      if (variant === 'solaris-orbital') {
+        const phaseData = {
+          ascent: {
+            label: 'MAX-Q ASCENT',
+            altitude: '64.2 km',
+            velocity: '2,180 m/s',
+            fuel: '78.4%',
+            note: 'Booster Stage-1 throttle bucket active; trajectory nominal.',
+          },
+          leo: {
+            label: 'LOW EARTH ORBIT',
+            altitude: '412.8 km',
+            velocity: '7,660 m/s',
+            fuel: '44.2%',
+            note: 'Solar arrays deployed; optical downlink locked with Ground Station 04.',
+          },
+          lunar: {
+            label: 'TRANS-LUNAR INJECTION',
+            altitude: '184,200 km',
+            velocity: '10,840 m/s',
+            fuel: '26.9%',
+            note: 'Cryogenic burn complete; coasting toward Lunar Gateway capture window.',
+          },
+        }[orbitPhase];
+
+        return (
+          <div
+            className="min-h-full w-full bg-[#040712] text-[#E2F1FF]"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              backgroundImage:
+                'radial-gradient(circle at 75% 24%, rgba(34, 211, 238, 0.16) 0%, transparent 45%), linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px)',
+              backgroundSize: '100% 100%, 32px 32px, 32px 32px',
+            }}
+          >
+            {/* Aerospace Header */}
+            <div className="flex items-center justify-between border-b border-[#22D3EE]/20 px-6 py-4 font-mono text-xs">
+              <span className="font-bold tracking-[0.2em] text-[#22D3EE]">
+                SOLARIS ORBITAL
+              </span>
+              {!isMobile && (
+                <div className="flex items-center gap-6 text-[11px] text-[#93C5FD]">
+                  <span>Telemetry</span>
+                  <span>Vehicles</span>
+                  <span>Flight Manifest</span>
+                </div>
+              )}
+              <span className="border border-[#22D3EE] bg-[#22D3EE]/15 px-3 py-1 text-[11px] font-semibold text-[#22D3EE]">
+                MISSION BRIEF
+              </span>
+            </div>
+
+            {/* Orbital Split Hero */}
+            <div className="mx-auto max-w-4xl px-6 py-9">
+              <div
+                className={`grid items-center gap-8 ${
+                  isMobile ? 'grid-cols-1' : 'grid-cols-12'
+                }`}
+              >
+                <div className={isMobile ? '' : 'col-span-7'}>
+                  <p className="font-mono text-[11px] tracking-[0.14em] text-[#F59E0B]">
+                    FLIGHT 09 · {phaseData.label}
+                  </p>
+                  <h1
+                    className={`mt-2.5 font-semibold tracking-[-0.035em] leading-[1.05] text-[#E2F1FF] ${
+                      isMobile ? 'text-3xl' : 'text-[44px]'
+                    }`}
+                  >
+                    Autonomous orbital logistics at planetary scale.
+                  </h1>
+                  <p className="mt-3 max-w-md text-xs leading-relaxed text-[#94A3B8]">
+                    {phaseData.note}
+                  </p>
+
+                  {/* Interactive Flight Phase Switcher */}
+                  <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px]">
+                    {(
+                      [
+                        { id: 'ascent', label: '01. ASCENT' },
+                        { id: 'leo', label: '02. LEO ORBIT' },
+                        { id: 'lunar', label: '03. LUNAR TRANSFER' },
+                      ] as const
+                    ).map((ph) =>
+                      isFull ? (
+                        <button
+                          key={ph.id}
+                          type="button"
+                          onClick={() => setOrbitPhase(ph.id)}
+                          className={`border px-3 py-1.5 font-semibold transition-colors ${
+                            orbitPhase === ph.id
+                              ? 'border-[#22D3EE] bg-[#22D3EE] text-[#040712]'
+                              : 'border-[#22D3EE]/30 bg-[#0B1226] text-[#93C5FD] hover:border-[#22D3EE]'
+                          }`}
+                        >
+                          {ph.label}
+                        </button>
+                      ) : (
+                        <span
+                          key={ph.id}
+                          className={`border px-3 py-1.5 font-semibold ${
+                            orbitPhase === ph.id
+                              ? 'border-[#22D3EE] bg-[#22D3EE] text-[#040712]'
+                              : 'border-[#22D3EE]/30 bg-[#0B1226] text-[#93C5FD]'
+                          }`}
+                        >
+                          {ph.label}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                {/* Custom SVG Orbital Radar Dish */}
+                <div className={`flex justify-center ${isMobile ? '' : 'col-span-5'}`}>
+                  <svg
+                    viewBox="0 0 220 220"
+                    className="h-52 w-52"
+                    aria-hidden="true"
+                  >
+                    <circle cx="110" cy="110" r="96" fill="#0B1226" stroke="#22D3EE" strokeOpacity="0.28" strokeWidth="1" />
+                    <circle cx="110" cy="110" r="68" fill="none" stroke="#22D3EE" strokeOpacity="0.45" strokeDasharray="4 4" strokeWidth="1" />
+                    <circle cx="110" cy="110" r="38" fill="none" stroke="#22D3EE" strokeOpacity="0.3" strokeWidth="1" />
+                    <line x1="110" y1="10" x2="110" y2="210" stroke="#22D3EE" strokeOpacity="0.2" strokeWidth="1" />
+                    <line x1="10" y1="110" x2="210" y2="110" stroke="#22D3EE" strokeOpacity="0.2" strokeWidth="1" />
+                    <ellipse
+                      cx="110"
+                      cy="110"
+                      rx="84"
+                      ry="44"
+                      transform="rotate(-28 110 110)"
+                      fill="none"
+                      stroke="#F59E0B"
+                      strokeWidth="1.75"
+                    />
+                    <circle cx="110" cy="110" r="14" fill="#22D3EE" fillOpacity="0.22" stroke="#22D3EE" strokeWidth="1.5" />
+                    <circle
+                      cx={orbitPhase === 'ascent' ? 142 : orbitPhase === 'leo' ? 168 : 182}
+                      cy={orbitPhase === 'ascent' ? 92 : orbitPhase === 'leo' ? 76 : 62}
+                      r="5"
+                      fill="#F59E0B"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Telemetry Readout Strip */}
+              <div className="mt-7 grid grid-cols-3 gap-3 font-mono tabular-nums">
+                {[
+                  { label: 'APOGEE ALTITUDE', value: phaseData.altitude, accent: '#22D3EE' },
+                  { label: 'ORBITAL VELOCITY', value: phaseData.velocity, accent: '#E2F1FF' },
+                  { label: 'PROPELLANT MASS', value: phaseData.fuel, accent: '#F59E0B' },
+                ].map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="border border-[#22D3EE]/25 bg-[#0B1226]/90 p-4"
+                  >
+                    <p className="text-[10px] text-[#94A3B8]">{metric.label}</p>
+                    <p
+                      className="mt-1.5 text-xl font-bold"
+                      style={{ color: metric.accent }}
+                    >
+                      {metric.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      if (variant === 'kawaii-sticker-pop') {
+        const capsules = [
+          {
+            name: 'MOCHI BOT #07',
+            rarity: 'ULTRA RARE',
+            bg: '#FFE600',
+            desc: 'Turbo strawberry mecha with twin pixel thrusters.',
+          },
+          {
+            name: 'NEKO SYNTH #12',
+            rarity: 'SUPER POP',
+            bg: '#00C2FF',
+            desc: 'Pocket chiptune cat that drops 16-bit basslines.',
+          },
+          {
+            name: 'BENTO STAR #03',
+            rarity: 'ARCADE GOLD',
+            bg: '#FF2E88',
+            desc: 'Neon rice-ball guardian of Shibuya Level 99.',
+          },
+        ];
+        const currentCapsule = capsules[capsuleIdx % capsules.length];
+
+        return (
+          <div
+            className="min-h-full w-full bg-[#FFF4F8] text-[#18141E]"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              backgroundImage:
+                'radial-gradient(rgba(255, 46, 136, 0.14) 1.5px, transparent 1.5px)',
+              backgroundSize: '18px 18px',
+            }}
+          >
+            {/* Sticker-Pop Navbar */}
+            <div className="flex items-center justify-between border-b-[3px] border-[#18141E] bg-[#FFFFFF] px-6 py-3.5">
+              <span className="inline-block -rotate-2 rounded-xl border-[2.5px] border-[#18141E] bg-[#FF2E88] px-3 py-1 text-xs font-extrabold text-white shadow-[3px_3px_0_#18141E]">
+                BENTO ARCADE!
+              </span>
+              {!isMobile && (
+                <div className="flex items-center gap-6 text-xs font-extrabold">
+                  <span>Games</span>
+                  <span>Stickers</span>
+                  <span>Capsule Shop</span>
+                </div>
+              )}
+              <span className="rounded-full border-[2.5px] border-[#18141E] bg-[#FFE600] px-4 py-1.5 text-xs font-extrabold shadow-[3px_3px_0_#18141E]">
+                Play Free
+              </span>
+            </div>
+
+            {/* Collage Hero + Interactive Capsule Machine */}
+            <div className="mx-auto max-w-4xl px-6 py-8">
+              <div
+                className={`grid items-center gap-6 ${
+                  isMobile ? 'grid-cols-1' : 'grid-cols-12'
+                }`}
+              >
+                <div className={isMobile ? '' : 'col-span-7'}>
+                  <span className="inline-block rotate-1 rounded-full border-2 border-[#18141E] bg-[#00C2FF] px-3 py-0.5 text-[11px] font-extrabold text-[#18141E]">
+                    TOKYO INDIE GAME DROP · VOL. 4
+                  </span>
+                  <h1
+                    className={`mt-3 font-extrabold tracking-[-0.04em] leading-[0.98] text-[#18141E] ${
+                      isMobile ? 'text-4xl' : 'text-[48px]'
+                    }`}
+                  >
+                    Make tiny games with giant joy.
+                  </h1>
+                  <p className="mt-3 max-w-md text-xs font-medium leading-relaxed text-[#4A3F52]">
+                    Tactile die-cut interfaces, bouncy comic shadows, and
+                    collectible digital toys crafted for creative playgrounds.
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    {isFull ? (
+                      <button
+                        type="button"
+                        onClick={() => setCapsuleIdx((c) => (c + 1) % capsules.length)}
+                        className="rounded-2xl border-[3px] border-[#18141E] bg-[#FF2E88] px-5 py-2.5 text-xs font-extrabold text-white shadow-[4px_4px_0_#18141E] transition-transform active:translate-x-[2px] active:translate-y-[2px]"
+                      >
+                        Pull Capsule Toy!
+                      </button>
+                    ) : (
+                      <span className="rounded-2xl border-[3px] border-[#18141E] bg-[#FF2E88] px-5 py-2.5 text-xs font-extrabold text-white shadow-[4px_4px_0_#18141E]">
+                        Pull Capsule Toy!
+                      </span>
+                    )}
+                    <span className="rounded-2xl border-[3px] border-[#18141E] bg-[#FFFFFF] px-4 py-2.5 text-xs font-extrabold shadow-[4px_4px_0_#18141E]">
+                      32 Stickers
+                    </span>
+                  </div>
+                </div>
+
+                {/* Tilted Collectible Sticker Card */}
+                <div className={isMobile ? '' : 'col-span-5'}>
+                  <div
+                    className="rotate-2 rounded-[22px] border-[3px] border-[#18141E] p-5 shadow-[6px_6px_0_#18141E]"
+                    style={{ backgroundColor: currentCapsule.bg }}
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-extrabold">
+                      <span className="rounded-md border-2 border-[#18141E] bg-white px-2 py-0.5 text-[#18141E]">
+                        {currentCapsule.rarity}
+                      </span>
+                      <span
+                        className={
+                          currentCapsule.bg === '#FF2E88'
+                            ? 'text-white'
+                            : 'text-[#18141E]'
+                        }
+                      >
+                        CAPSULE 0{(capsuleIdx % capsules.length) + 1}/03
+                      </span>
+                    </div>
+                    <div className="my-4 flex h-24 items-center justify-center rounded-2xl border-[2.5px] border-[#18141E] bg-white">
+                      <svg viewBox="0 0 120 70" className="h-16 w-28" aria-hidden="true">
+                        <rect x="30" y="12" width="60" height="46" rx="14" fill={currentCapsule.bg} stroke="#18141E" strokeWidth="3.5" />
+                        <circle cx="48" cy="33" r="5" fill="#18141E" />
+                        <circle cx="72" cy="33" r="5" fill="#18141E" />
+                        <path d="M51 44 Q60 51 69 44" fill="none" stroke="#18141E" strokeWidth="3.5" strokeLinecap="round" />
+                      </svg>
+                    </div>
+                    <p
+                      className={`text-base font-extrabold ${
+                        currentCapsule.bg === '#FF2E88'
+                          ? 'text-white'
+                          : 'text-[#18141E]'
+                      }`}
+                    >
+                      {currentCapsule.name}
+                    </p>
+                    <p
+                      className={`mt-1 text-[11px] font-semibold ${
+                        currentCapsule.bg === '#FF2E88'
+                          ? 'text-white/90'
+                          : 'text-[#18141E]/80'
+                      }`}
+                    >
+                      {currentCapsule.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3-Color Sticker Shelf */}
+              <div className="mt-7 grid grid-cols-3 gap-3">
+                {[
+                  { title: 'Vinyl Icons', tag: '48 SVG', color: '#FFE600', ink: '#18141E' },
+                  { title: 'Arcade Physics', tag: '60 FPS', color: '#00C2FF', ink: '#18141E' },
+                  { title: 'Sound FX Pack', tag: 'WAV + MIDI', color: '#FF2E88', ink: '#FFFFFF' },
+                ].map((card) => (
+                  <div
+                    key={card.title}
+                    className="rounded-2xl border-[3px] border-[#18141E] p-3.5 shadow-[4px_4px_0_#18141E]"
+                    style={{ backgroundColor: card.color, color: card.ink }}
+                  >
+                    <p className="font-mono text-[10px] font-extrabold opacity-85">
+                      {card.tag}
+                    </p>
+                    <p className="mt-1 text-sm font-extrabold">{card.title}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      }
+
       // Default: osteria-hospitality
       return (
         <div
@@ -1732,12 +2536,13 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
     return (
       <div
         ref={thumbRef}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[#121212] select-none"
+        className="relative aspect-[16/10] w-full overflow-hidden bg-transparent select-none"
       >
         <div
-          className="pointer-events-none origin-top-left"
+          className="pointer-events-none grid origin-top-left"
           style={{
             width: '1040px',
+            minHeight: '654px',
             transform: `scale(${thumbScale})`,
           }}
         >

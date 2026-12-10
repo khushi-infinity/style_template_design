@@ -1,6 +1,7 @@
 import { DesignAuthor, SkillLicense } from './skill';
 
 export type TemplateCategory =
+  | 'Experimental'
   | 'SaaS & AI'
   | 'Portfolio'
   | 'Agency'
@@ -29,7 +30,11 @@ export interface WebsiteTemplate {
     | 'folio-editorial'
     | 'osteria-hospitality'
     | 'obsidian-motion'
-    | 'solstice-brand';
+    | 'solstice-brand'
+    | 'aether-desktop-os'
+    | 'hyperballistic-synth'
+    | 'solaris-orbital'
+    | 'kawaii-sticker-pop';
   skillMarkdown: string;
   agentsSnippet: string;
   cssVariables: string;

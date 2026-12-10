@@ -553,4 +553,268 @@ Solstice Collective is a bold, high-contrast brand and digital collective homepa
   --tpl-radius: 6px;
 }`,
   },
+  {
+    id: 'tpl-aether-desktop-os',
+    slug: 'aether-os-98',
+    name: 'Aether OS 98',
+    tagline:
+      'Retro desktop operating system website with beveled 3D windows, interactive taskbar switcher, and nostalgic software craft.',
+    category: 'Experimental',
+    tags: ['retro-os', 'windows-98', 'desktop-ui', 'interactive', 'nostalgia'],
+    license: 'MIT',
+    palette: ['#008080', '#C0C0C0', '#000080', '#FFFFFF', '#FF0080'],
+    sections: [
+      'Desktop Icon Rail & Teal Wallpaper',
+      'Beveled Main Portfolio Window',
+      'Floating Sound & Spec Sub-Window',
+      'Interactive Start & Taskbar Dock',
+    ],
+    templateVariant: 'aether-desktop-os',
+    skillMarkdown: `---
+name: Aether OS 98 Website Template
+slug: aether-os-98
+type: website-template
+category: Experimental
+license: MIT
+---
+
+# Aether OS 98 — Retro Desktop OS Website Blueprint
+
+## 1. Template Architecture & Purpose
+Aether OS 98 turns a portfolio or product launch into a playful, fully interactive 1998 desktop operating system. Visitors browse projects by clicking overlapping beveled windows and switching programs in the pinned bottom taskbar.
+
+## 2. Section Blueprint (Top to Bottom)
+1. **Desktop Icon Rail:** Crisp stacked shortcut icons (\`PORTFOLIO.EXE\`, \`README.TXT\`, \`SYNTH.WAV\`, \`TRASH\`) resting on classic Win98 teal (\`#008080\`).
+2. **Active Application Window:** Authentic double-bevel 3D gray chrome (\`#C0C0C0\`), royal navy titlebar (\`#000080\`), inset white document viewport, and square minimize/close buttons.
+3. **Interactive Program Switcher:** Clicking taskbar tabs swaps live window focus between Studio Manifest, Live Synth Spec, and Contact Terminal.
+4. **Bottom Taskbar:** Tactile raised \`Start\` button, active window tabs, and tabular system clock.
+
+## 3. Color Palette & Tokens
+- **Desktop Teal:** \`#008080\`
+- **Bevel Chrome:** \`#C0C0C0\`
+- **Active Titlebar:** \`#000080\`
+- **Viewport Paper:** \`#FFFFFF\`
+- **Accent Magenta:** \`#FF0080\`
+
+## 4. Typography & Layout Math
+- Display & Chrome: \`JetBrains Mono\` Bold for titlebars, icons, and taskbar buttons.
+- Zero border-radius (\`0px\`) everywhere; depth comes exclusively from 2px light/dark inset & outset bevels.
+
+## 5. Explicit "Never Do" Constraints
+- **Never** add blurry drop shadows or rounded corners (\`rounded-xl\`) to retro OS windows.
+- **Never** break text contrast on the teal desktop—use white icon labels with crisp 1px dark text offset.
+- **Never** leave window tabs non-functional; every taskbar program button must switch visible content.`,
+    agentsSnippet: `# AGENTS.md — Aether OS 98 Website Template (MIT)
+
+- Page Structure: Teal desktop (#008080) with shortcut rail -> overlapping 3D beveled gray windows (#C0C0C0) with navy #000080 titlebars -> interactive bottom taskbar switcher.
+- Geometry: Strictly 0px corners, 2px white/shadow outset & inset bevels, JetBrains Mono tabular labels.
+- Never Do: No blurred shadows, no rounded cards, no dead taskbar tabs.`,
+    cssVariables: `/* Aether OS 98 Website Template | MIT */
+:root {
+  --os-desktop: #008080;
+  --os-chrome: #C0C0C0;
+  --os-title: #000080;
+  --os-paper: #FFFFFF;
+  --os-accent: #FF0080;
+  --os-radius: 0px;
+}`,
+  },
+  {
+    id: 'tpl-hyperballistic-synth',
+    slug: 'hyperballistic-sound',
+    name: 'Hyperballistic Sound',
+    tagline:
+      'Acid-lime rave poster and modular synthesizer launch site featuring diagonal hazard stripes and a live step sequencer.',
+    category: 'Experimental',
+    tags: ['acid-lime', 'music-tech', 'sequencer', 'brutalist', 'rave-poster'],
+    license: 'MIT',
+    palette: ['#C8FF00', '#0A0A0A', '#FF3B00', '#F4F4F0', '#262626'],
+    sections: [
+      'Hazard Stripe Masthead & BPM Strip',
+      'Stretched Poster Hero Block',
+      'Interactive 8-Step Beat Sequencer',
+      'Patch Preset & Hardware Spec Grid',
+    ],
+    templateVariant: 'hyperballistic-synth',
+    skillMarkdown: `---
+name: Hyperballistic Sound Website Template
+slug: hyperballistic-sound
+type: website-template
+category: Experimental
+license: MIT
+---
+
+# Hyperballistic Sound — Acid Synth & Rave Poster Template
+
+## 1. Template Architecture & Purpose
+Hyperballistic Sound channels underground electronic music flyers, club posters, and modular Eurorack synthesizers into an electric acid-lime (\`#C8FF00\`) and jet-black (\`#0A0A0A\`) product showcase. Visitors interact directly with an embedded step sequencer right on the landing page.
+
+## 2. Section Blueprint (Top to Bottom)
+1. **Hazard Masthead:** Diagonal black-and-acid-lime warning band paired with crisp studio navigation and \`140 BPM\` tempo readout.
+2. **Stretched Poster Hero:** Oversized stacked brutalist headline (\`HYPERBALLISTIC\`) framed in razor-sharp 2px black structural borders with an electric orange (\`#FF3B00\`) pre-order trigger.
+3. **Live 8-Step Sequencer Matrix:** Interactive toggleable pad rows (\`KICK\`, \`ACID\`) that let visitors compose live patterns directly on the page.
+4. **Patch & Hardware Spec Grid:** Switchable sound engine cards (\`SUB BASS\`, \`ACID 303\`, \`GLITCH PERC\`) with tabular filter/resonance metrics.
+
+## 3. Color Palette & Tokens
+- **Acid Lime Field:** \`#C8FF00\`
+- **Jet Ink:** \`#0A0A0A\`
+- **Hazard Orange:** \`#FF3B00\`
+- **Chalk Contrast:** \`#F4F4F0\`
+- **Steel Border:** \`#262626\`
+
+## 4. Typography & Layout Math
+- Display Headlines: \`Plus Jakarta Sans\` ExtraBold uppercase (\`-0.05em\` tracking, \`0.88\` line-height).
+- Controls & Step Pads: \`JetBrains Mono\` Bold with \`tabular-nums\`, \`0px\` sharp corners.
+
+## 5. Explicit "Never Do" Constraints
+- **Never** use pastel gradients or soft shadows—rely strictly on stark 2px black rules and solid color blocking.
+- **Never** put white text on acid lime \`#C8FF00\`; always pair acid lime with pure jet black \`#0A0A0A\`.
+- **Never** make the sequencer purely decorative; every step pad must toggle active state on click.`,
+    agentsSnippet: `# AGENTS.md — Hyperballistic Sound Template (MIT)
+
+- Page Structure: Diagonal hazard stripe bar -> acid-lime (#C8FF00) & jet-black (#0A0A0A) oversized poster hero -> interactive 8-step sequencer matrix -> switchable synth patch spec grid.
+- Contrast Rule: Always use #0A0A0A ink on #C8FF00 acid lime; #FF3B00 hazard orange strictly for active steps & primary CTA.
+- Never Do: No soft gradients, no rounded pills, no white text on lime.`,
+    cssVariables: `/* Hyperballistic Sound Template | MIT */
+:root {
+  --hb-lime: #C8FF00;
+  --hb-ink: #0A0A0A;
+  --hb-orange: #FF3B00;
+  --hb-chalk: #F4F4F0;
+  --hb-border: #262626;
+  --hb-radius: 0px;
+}`,
+  },
+  {
+    id: 'tpl-solaris-orbital',
+    slug: 'solaris-orbital-lab',
+    name: 'Solaris Orbital Lab',
+    tagline:
+      'Aerospace mission-control website with vector orbital radar, crosshair HUD brackets, and interactive flight phases.',
+    category: 'Experimental',
+    tags: ['aerospace', 'sci-fi', 'hud', 'telemetry', 'orbital'],
+    license: 'Apache-2.0',
+    palette: ['#040712', '#0B1226', '#22D3EE', '#F59E0B', '#E2F1FF'],
+    sections: [
+      'Mission Control Header & Coordinates',
+      'Orbital Radar Trajectory Stage',
+      'Interactive Flight Phase Selector',
+      'Live Vehicle Telemetry Readout Strip',
+    ],
+    templateVariant: 'solaris-orbital',
+    skillMarkdown: `---
+name: Solaris Orbital Lab Website Template
+slug: solaris-orbital-lab
+type: website-template
+category: Experimental
+license: Apache-2.0
+---
+
+# Solaris Orbital Lab — Aerospace HUD & Mission Control Blueprint
+
+## 1. Template Architecture & Purpose
+Solaris Orbital Lab translates spacecraft flight-dynamics consoles and orbital star charts into a dramatic deep-space web experience for aerospace startups, robotics labs, and sci-fi interactive launches.
+
+## 2. Section Blueprint (Top to Bottom)
+1. **Mission Bar:** Crisp coordinate lockup (\`SOLARIS ORBITAL\`), navigation links, and high-contrast cyan \`Launch Brief\` action.
+2. **Orbital Radar Stage:** Split hero pairing bold technical display typography with a custom vector orbital azimuth diagram featuring concentric rings, trajectory arc, and glowing spacecraft waypoint.
+3. **Interactive Flight Phase Switcher:** Three mission stages (\`ASCENT\`, \`LEO ORBIT\`, \`LUNAR TRANSFER\`) that dynamically update altitude, velocity, and delta-V telemetry cards.
+4. **Telemetry Readout Strip:** Bracketed corner-tick cards with strictly aligned \`tabular-nums\` flight metrics.
+
+## 3. Color Palette & Tokens
+- **Abyssal Space:** \`#040712\`
+- **Telemetry Deck:** \`#0B1226\`
+- **Orbital Cyan:** \`#22D3EE\`
+- **Thruster Amber:** \`#F59E0B\`
+- **Starlight Ink:** \`#E2F1FF\`
+
+## 4. Typography & Layout Math
+- Display: \`Plus Jakarta Sans\` SemiBold (\`-0.03em\` tracking).
+- Flight Data & Coordinates: \`JetBrains Mono\` with \`tabular-nums\` and crisp \`1px\` translucent cyan borders.
+
+## 5. Explicit "Never Do" Constraints
+- **Never** clutter the radar visual with unreadable overlapping labels.
+- **Never** mix warm beige surfaces into this cold orbital palette.
+- **Never** use unaligned proportional fonts for live flight numbers—always apply \`tabular-nums\`.`,
+    agentsSnippet: `# AGENTS.md — Solaris Orbital Lab Template (Apache-2.0)
+
+- Page Structure: Aerospace mission header -> split hero with SVG orbital azimuth radar -> interactive flight phase switcher (Ascent / LEO / Lunar) -> tabular telemetry cards.
+- Palette: #040712 deep space, #0B1226 deck surface, #22D3EE orbital cyan, #F59E0B thruster amber, #E2F1FF ink.
+- Never Do: No proportional fonts on flight metrics, no muddy purple gradients.`,
+    cssVariables: `/* Solaris Orbital Lab Template | Apache-2.0 */
+:root {
+  --orb-bg: #040712;
+  --orb-surface: #0B1226;
+  --orb-cyan: #22D3EE;
+  --orb-amber: #F59E0B;
+  --orb-ink: #E2F1FF;
+  --orb-radius: 4px;
+}`,
+  },
+  {
+    id: 'tpl-kawaii-sticker-pop',
+    slug: 'kawaii-bento-arcade',
+    name: 'Kawaii Bento Arcade',
+    tagline:
+      'Playful Harajuku vinyl-sticker studio site with thick ink borders, halftone bursts, and an interactive capsule toy machine.',
+    category: 'Experimental',
+    tags: ['sticker-bomb', 'kawaii', 'indie-game', 'playful', 'pop-art'],
+    license: 'CC-BY-4.0',
+    palette: ['#FFF4F8', '#FF2E88', '#FFE600', '#00C2FF', '#18141E'],
+    sections: [
+      'Pop-Art Sticker Header',
+      'Tilted Vinyl Collage Hero',
+      'Interactive Gachapon Capsule Puller',
+      'Collectible Character Sticker Shelf',
+    ],
+    templateVariant: 'kawaii-sticker-pop',
+    skillMarkdown: `---
+name: Kawaii Bento Arcade Website Template
+slug: kawaii-bento-arcade
+type: website-template
+category: Experimental
+license: CC-BY-4.0
+---
+
+# Kawaii Bento Arcade — Sticker-Bomb Indie Studio Blueprint
+
+## 1. Template Architecture & Purpose
+Kawaii Bento Arcade brings joyful Tokyo arcade energy, die-cut vinyl stickers, and neo-pop comic illustration to indie game studios, creative merch drops, and playful consumer apps. Thick \`3px\` ink outlines and hard offset shadows give every element tactile die-cut presence.
+
+## 2. Section Blueprint (Top to Bottom)
+1. **Sticker-Strip Navbar:** Chunky framed logo mark, clean navigation, and sunshine-yellow \`Play Demo\` button with hard black drop shadow.
+2. **Die-Cut Collage Hero:** Playful oversized display typography paired with slightly rotated vinyl badge blocks (\`-2deg\` / \`+2deg\`) over a subtle halftone dot canvas.
+3. **Interactive Capsule Machine:** Clicking \`Pull Capsule\` cycles through collectible arcade characters with rarity ratings and custom geometric SVG mascots.
+4. **Sticker Shelf:** Bold 3-card showcase in pop magenta, electric sky, and sunshine yellow with crisp \`#18141E\` outlines.
+
+## 3. Color Palette & Tokens
+- **Bubblegum Cream:** \`#FFF4F8\`
+- **Pop Magenta:** \`#FF2E88\`
+- **Arcade Yellow:** \`#FFE600\`
+- **Electric Sky:** \`#00C2FF\`
+- **Comic Ink:** \`#18141E\`
+
+## 4. Typography & Layout Math
+- Headlines: \`Plus Jakarta Sans\` ExtraBold (\`-0.03em\` tracking).
+- Borders & Depth: Uniform \`2.5px–3px solid #18141E\` outlines with crisp \`4px 4px 0 #18141E\` offset shadows and generous \`18px–22px\` rounded corners.
+
+## 5. Explicit "Never Do" Constraints
+- **Never** use blurry gray shadows—only crisp solid \`#18141E\` comic-ink offset shadows.
+- **Never** tilt body paragraphs; limit playful \`±2deg\` rotation strictly to decorative sticker cards and accent stamps.
+- **Never** place yellow text on cream—ensure dark \`#18141E\` ink on all yellow and sky surfaces.`,
+    agentsSnippet: `# AGENTS.md — Kawaii Bento Arcade Template (CC-BY-4.0)
+
+- Page Structure: Pop-art framed navbar -> tilted vinyl sticker collage hero -> interactive Gachapon capsule puller -> 3-color collectible character shelf.
+- Palette: #FFF4F8 cream canvas, #FF2E88 magenta, #FFE600 yellow, #00C2FF sky, #18141E thick 3px comic ink borders & 4px hard offset shadows.
+- Never Do: No blurred shadows, no tilted body paragraphs, no low-contrast yellow text.`,
+    cssVariables: `/* Kawaii Bento Arcade Template | CC-BY-4.0 */
+:root {
+  --pop-bg: #FFF4F8;
+  --pop-pink: #FF2E88;
+  --pop-yellow: #FFE600;
+  --pop-sky: #00C2FF;
+  --pop-ink: #18141E;
+  --pop-radius: 20px;
+}`,
+  },
 ];

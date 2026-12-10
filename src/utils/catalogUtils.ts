@@ -31,6 +31,7 @@ export type CatalogItem =
 
 export const UNIFIED_CATEGORIES: readonly UnifiedCategory[] = [
   'All',
+  'Experimental',
   'Agency',
   'SaaS & AI',
   'Portfolio',
@@ -64,12 +65,25 @@ export function classifyHexTone(hex: string): VisualTone {
 }
 
 function resolveTemplateTone(tpl: WebsiteTemplate): VisualTone {
+  if (
+    tpl.templateVariant === 'aether-desktop-os' ||
+    tpl.templateVariant === 'hyperballistic-synth' ||
+    tpl.templateVariant === 'kawaii-sticker-pop'
+  ) {
+    return 'vivid';
+  }
   const primaryCanvas = tpl.palette[0] ?? '#FFFFFF';
   return classifyHexTone(primaryCanvas);
 }
 
 function resolveStyleTone(skill: DesignSkill): VisualTone {
-  if (skill.previewVariant === 'claymorphism' || skill.previewVariant === 'frosted-bento') {
+  if (
+    skill.previewVariant === 'claymorphism' ||
+    skill.previewVariant === 'frosted-bento' ||
+    skill.previewVariant === 'thermal-infrared' ||
+    skill.previewVariant === 'risograph-overprint' ||
+    skill.previewVariant === 'architectural-blueprint'
+  ) {
     return 'vivid';
   }
   return classifyHexTone(skill.tokens.bg);

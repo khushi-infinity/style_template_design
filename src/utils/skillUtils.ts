@@ -2,6 +2,7 @@ import { DesignSkill, SkillCategory, SortOption } from '../types/skill';
 
 export const SKILL_CATEGORIES: readonly ('All' | SkillCategory)[] = [
   'All',
+  'Experimental',
   'Tactile',
   'Editorial',
   'Retro',

@@ -1273,5 +1273,449 @@ CRT Phosphor Terminal celebrates classic UNIX workstations, oscilloscope instrum
   --crt-radius: 2px;
 }`,
   },
+  {
+    id: 'skill-thermal-infrared',
+    slug: 'thermal-infrared-scan',
+    name: 'Thermal Infrared Scan',
+    tagline:
+      'FLIR heat-map camera palette with deep indigo thermal voids, molten magenta-to-yellow heat plumes, and reticle telemetry.',
+    category: 'Experimental',
+    tags: ['thermal', 'infrared', 'heat-map', 'scientific', 'experimental'],
+    license: 'MIT',
+    palette: ['#0C0420', '#5B107D', '#E11D74', '#FF6B00', '#FFE64D'],
+    tokens: {
+      bg: '#0C0420',
+      surface: 'rgba(28, 12, 54, 0.84)',
+      text: '#FFF7D6',
+      muted: '#C4A5E8',
+      primary: '#FFE64D',
+      primaryText: '#0C0420',
+      border: 'rgba(255, 107, 0, 0.48)',
+      radius: '4px',
+      shadow: '0 0 26px rgba(225, 29, 116, 0.28)',
+      fontDisplay: '"JetBrains Mono", monospace',
+      fontBody: '"JetBrains Mono", monospace',
+    },
+    previewVariant: 'thermal-infrared',
+    skillMarkdown: `---
+name: Thermal Infrared Scan
+slug: thermal-infrared-scan
+category: Experimental
+license: MIT
+---
+
+# Thermal Infrared Scan — Agent Design Skill
+
+## 1. Design Philosophy
+Thermal Infrared Scan borrows the unmistakable false-color signature of FLIR thermal imaging cameras. Cool ultraviolet-black voids transition into glowing magenta, plasma orange, and incandescent yellow focal hotspots, paired with precision crosshair overlays and temperature scale legends.
+
+## 2. Color Palette & Surface Roles
+- **Thermal Void:** \`#0C0420\` — Coolest ambient background field.
+- **Infrared Violet:** \`#5B107D\` — Mid-low heat contour washes.
+- **Molten Magenta:** \`#E11D74\` — High-energy thermal transition rings.
+- **Plasma Orange:** \`#FF6B00\` — Active borders, alerts, and warm intensity bands.
+- **Incandescent Yellow:** \`#FFE64D\` (ink \`#0C0420\`) — Peak temperature focal CTAs and active hotspots.
+
+## 3. Typography Rules
+- **Instrument Face:** \`JetBrains Mono\` across display metrics, buttons, and crosshair coordinates with \`tabular-nums\`.
+- **Contrast Discipline:** Always pair incandescent yellow \`#FFE64D\` fills with deep void ink \`#0C0420\`.
+
+## 4. Spacing & Elevation Specs
+- **Corner Radius:** Crisp \`4px\` instrument corners.
+- **Glow Elevation:** Thermal radial blooms behind focal data cards rather than heavy black drop shadows.
+
+## 5. Component Recipes
+- **Hotspot Primary Button:** Solid \`#FFE64D\` fill with \`#0C0420\` bold monospace text and \`1px solid #FF6B00\` perimeter.
+- **Thermal Legend Strip:** Horizontal linear gradient bar (\`#0C0420 → #E11D74 → #FF6B00 → #FFE64D\`) bookended by tabular Celsius readouts.
+
+## 6. Explicit "Never Do" Constraints
+- **Never** place white text over incandescent yellow \`#FFE64D\`.
+- **Never** use traditional editorial serif typography inside a thermal imaging interface.
+- **Never** flatten the canvas into monochrome—keep the stepped indigo-magenta-orange-yellow temperature spectrum intact.`,
+    agentsSnippet: `# AGENTS.md — Thermal Infrared Scan
+
+- Palette: FLIR false-color spectrum — #0C0420 thermal void, #5B107D violet, #E11D74 magenta, #FF6B00 orange borders, #FFE64D peak-heat CTA (ink #0C0420).
+- Type: 100% JetBrains Mono with tabular-nums, crosshair coordinates, and temperature scale strips.
+- Never Do: No white text on yellow, no serif fonts, no dull gray-on-gray cards.`,
+    cssVariables: `/* Thermal Infrared Scan | MIT */
+:root {
+  --flir-void: #0C0420;
+  --flir-violet: #5B107D;
+  --flir-magenta: #E11D74;
+  --flir-orange: #FF6B00;
+  --flir-yellow: #FFE64D;
+  --flir-radius: 4px;
+}`,
+  },
+  {
+    id: 'skill-liquid-chrome',
+    slug: 'liquid-chrome-y2k',
+    name: 'Liquid Chrome Y2K',
+    tagline:
+      'Turn-of-the-millennium brushed metallic surfaces, specular silver gradients, pill capsules, and electric cobalt accents.',
+    category: 'Experimental',
+    tags: ['y2k', 'chrome', 'metallic', 'futuristic', 'capsule'],
+    license: 'MIT',
+    palette: ['#DDE3EC', '#F8FAFC', '#94A3B8', '#1D4ED8', '#0F172A'],
+    tokens: {
+      bg: '#DDE3EC',
+      surface: '#F4F7FB',
+      text: '#0F172A',
+      muted: '#475569',
+      primary: '#1D4ED8',
+      primaryText: '#FFFFFF',
+      border: '#94A3B8',
+      radius: '9999px',
+      shadow:
+        'inset 0 2px 3px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(100,116,139,0.28), 0 8px 20px rgba(15,23,42,0.12)',
+      fontDisplay: '"Plus Jakarta Sans", sans-serif',
+      fontBody: '"Plus Jakarta Sans", sans-serif',
+    },
+    previewVariant: 'liquid-chrome',
+    skillMarkdown: `---
+name: Liquid Chrome Y2K
+slug: liquid-chrome-y2k
+category: Experimental
+license: MIT
+---
+
+# Liquid Chrome Y2K — Agent Design Skill
+
+## 1. Design Philosophy
+Liquid Chrome Y2K revives year-2000 industrial electronics, translucent mini-disc players, and liquid-mercury editorial art direction. Specular silver highlights, brushed-metal bevels, orbital star emblems, and sharp electric cobalt (\`#1D4ED8\`) create an unmistakable chrome-age future.
+
+## 2. Color Palette & Surface Roles
+- **Brushed Aluminum Base:** \`#DDE3EC\` — Cool silver-metallic studio backdrop.
+- **Specular Highlight:** \`#F8FAFC\` — Top-edge glossy reflections on chrome surfaces.
+- **Alloy Rim:** \`#94A3B8\` — Crisp metallic perimeter borders.
+- **Y2K Cobalt:** \`#1D4ED8\` (ink \`#FFFFFF\`) — High-voltage anodized primary actions.
+- **Obsidian Chrome Ink:** \`#0F172A\` — High-contrast headlines and crisp micro-labels.
+
+## 3. Typography Rules
+- **Display:** \`Plus Jakarta Sans\` Bold with tight tracking (\`-0.04em\`) paired with italic or wide-tracked silver micro-tags.
+- **Data:** \`JetBrains Mono\` with \`tabular-nums\` for edition numbers and frequencies.
+
+## 4. Spacing & Elevation Specs
+- **Corner Radius:** Generous \`24px\` chrome housings with full-pill \`9999px\` capsule buttons.
+- **Elevation:** Dual inner specular highlight (\`inset 0 2px 3px #FFFFFF\`) + lower metallic shade (\`inset 0 -3px 6px rgba(100,116,139,0.3)\`).
+
+## 5. Component Recipes
+- **Anodized Pill Button:** Linear vertical highlight gradient over \`#1D4ED8\` with crisp top rim sheen.
+- **Chrome Card Module:** Multi-stop metallic gradient (\`#FFFFFF → #E2E8F0 → #F8FAFC\`) framed by \`1.5px solid #94A3B8\`.
+
+## 6. Explicit "Never Do" Constraints
+- **Never** use flat matte beige or paper textures—chrome surfaces must show directional specular sheen.
+- **Never** drop text contrast below WCAG AA over bright silver gradients—keep primary ink deep \`#0F172A\`.
+- **Never** use sharp 0px brutalist corners on capsule controls.`,
+    agentsSnippet: `# AGENTS.md — Liquid Chrome Y2K
+
+- Aesthetic: Brushed metallic silver gradients (#DDE3EC / #F8FAFC), specular top-rim inner highlights, alloy #94A3B8 borders, electric cobalt #1D4ED8 pill buttons.
+- Typography: Plus Jakarta Sans Bold (-0.04em) + JetBrains Mono tabular-nums.
+- Never Do: No warm beige paper, no flat unshaded cards, no low-contrast gray-on-silver text.`,
+    cssVariables: `/* Liquid Chrome Y2K | MIT */
+:root {
+  --chrome-bg: #DDE3EC;
+  --chrome-light: #F8FAFC;
+  --chrome-rim: #94A3B8;
+  --chrome-cobalt: #1D4ED8;
+  --chrome-ink: #0F172A;
+  --chrome-radius: 24px;
+}`,
+  },
+  {
+    id: 'skill-risograph-overprint',
+    slug: 'risograph-overprint',
+    name: 'Risograph Overprint',
+    tagline:
+      'Japanese soy-ink printmaking aesthetic with misregistered fluorescent pink and riso blue overprints, crop marks, and paper grain.',
+    category: 'Experimental',
+    tags: ['risograph', 'printmaking', 'overprint', 'indie-zine', 'halftone'],
+    license: 'CC-BY-4.0',
+    palette: ['#FBF7EE', '#FF48B0', '#0078BF', '#FFE800', '#1E1B4B'],
+    tokens: {
+      bg: '#FBF7EE',
+      surface: '#FFFFFF',
+      text: '#1E1B4B',
+      muted: '#5A5575',
+      primary: '#FF48B0',
+      primaryText: '#1E1B4B',
+      border: '#0078BF',
+      radius: '2px',
+      shadow: '5px 5px 0px rgba(0, 120, 191, 0.85)',
+      fontDisplay: '"Fraunces", Georgia, serif',
+      fontBody: '"Plus Jakarta Sans", sans-serif',
+    },
+    previewVariant: 'risograph-overprint',
+    skillMarkdown: `---
+name: Risograph Overprint
+slug: risograph-overprint
+category: Experimental
+license: CC-BY-4.0
+---
+
+# Risograph Overprint — Agent Design Skill
+
+## 1. Design Philosophy
+Risograph Overprint celebrates independent Japanese stencil duplicators where each ink drum prints separately onto warm toothy paper. Deliberate 3px–5px offset color blocks in fluorescent pink (\`#FF48B0\`) and riso royal blue (\`#0078BF\`) multiply where they overlap, creating rich indie-print warmth.
+
+## 2. Color Palette & Surface Roles
+- **Uncoated Riso Paper:** \`#FBF7EE\` — Warm newsprint canvas with subtle halftone speckle.
+- **Fluorescent Pink Drum:** \`#FF48B0\` — Vibrant offset shadow layers and highlight stamps.
+- **Riso Blue Drum:** \`#0078BF\` — Structural borders, offset print plates, and primary linework.
+- **Sunflower Drum:** \`#FFE800\` — Spot highlight accents.
+- **Overprint Indigo Ink:** \`#1E1B4B\` — Deep blue-black typography simulating overlapping soy inks.
+
+## 3. Typography Rules
+- **Display:** \`Fraunces\` SemiBold editorial serif with expressive curves.
+- **Metadata & Registration:** \`JetBrains Mono\` with printmaker crop marks (\`+\`) and ink drum labels (\`DRUM 01 / 02\`).
+
+## 4. Spacing & Elevation Specs
+- **Corner Radius:** Crisp \`2px\` trimmed print edges.
+- **Offset Plate Depth:** Dual-color solid offset shadows (\`5px 5px 0 #0078BF\` or \`-4px 4px 0 #FF48B0\`) instead of blurred gray shadows.
+
+## 5. Component Recipes
+- **Misregistered Print Card:** White surface with \`1.5px solid #0078BF\` frame and hard offset \`#FF48B0\` ink shadow.
+- **Soy-Ink Action Button:** Bold \`#0078BF\` or \`#FF48B0\` solid block with opposing drum offset shadow.
+
+## 6. Explicit "Never Do" Constraints
+- **Never** use smooth digital drop shadows or glossy glass blur.
+- **Never** use pure \`#000000\` black—keep ink rooted in deep indigo \`#1E1B4B\`.
+- **Never** add more than 3 spot-ink drum colors to a single layout.`,
+    agentsSnippet: `# AGENTS.md — Risograph Overprint
+
+- Palette: Warm uncoated paper (#FBF7EE), fluorescent pink drum (#FF48B0), riso blue drum (#0078BF), sunflower highlight (#FFE800), deep indigo ink (#1E1B4B).
+- Depth: Misregistered solid 4–5px offset ink shadows + registration crop marks, zero blurred shadows.
+- Typography: Fraunces display serif + Plus Jakarta Sans body + JetBrains Mono ink metadata.`,
+    cssVariables: `/* Risograph Overprint | CC-BY-4.0 */
+:root {
+  --riso-paper: #FBF7EE;
+  --riso-pink: #FF48B0;
+  --riso-blue: #0078BF;
+  --riso-yellow: #FFE800;
+  --riso-ink: #1E1B4B;
+  --riso-radius: 2px;
+}`,
+  },
+  {
+    id: 'skill-architectural-blueprint',
+    slug: 'architectural-blueprint-cad',
+    name: 'Blueprint Architectural CAD',
+    tagline:
+      'Saturated Prussian cyanotype drafting sheet with millimeter coordinate grids, dimension arrows, and stark white linework.',
+    category: 'Experimental',
+    tags: ['blueprint', 'cad', 'cyanotype', 'engineering', 'architecture'],
+    license: 'Apache-2.0',
+    palette: ['#0B3D91', '#082E6F', '#1E5BC6', '#F0F7FF', '#7DD3FC'],
+    tokens: {
+      bg: '#0B3D91',
+      surface: 'rgba(8, 46, 111, 0.78)',
+      text: '#F0F7FF',
+      muted: '#A8CCFF',
+      primary: '#F0F7FF',
+      primaryText: '#0B3D91',
+      border: 'rgba(240, 247, 255, 0.45)',
+      radius: '0px',
+      shadow: 'none',
+      fontDisplay: '"JetBrains Mono", monospace',
+      fontBody: '"JetBrains Mono", monospace',
+    },
+    previewVariant: 'architectural-blueprint',
+    skillMarkdown: `---
+name: Blueprint Architectural CAD
+slug: architectural-blueprint-cad
+category: Experimental
+license: Apache-2.0
+---
+
+# Blueprint Architectural CAD — Agent Design Skill
+
+## 1. Design Philosophy
+Blueprint Architectural CAD immerses interfaces in authentic cyanotype engineering drawings. Saturated Prussian blue (\`#0B3D91\`) crossed by fine white millimeter grid rules turns every dashboard, product spec, or developer landing page into a precision architectural schematic.
+
+## 2. Color Palette & Surface Roles
+- **Cyanotype Blue:** \`#0B3D91\` — Dominant engineering sheet canvas with 20px major / 5px minor white grids.
+- **Deep Blueprint Wash:** \`#082E6F\` — Slightly recessed inset module containers.
+- **Drafting Chalk White:** \`#F0F7FF\` — Primary schematics, borders, headlines, and inverted primary CTAs.
+- **Dimension Sky:** \`#7DD3FC\` — Auxiliary callout measurements and active focus rings.
+
+## 3. Typography Rules
+- **Technical Lettering:** \`JetBrains Mono\` throughout with uppercase title blocks, tabular dimension callouts (\`420 MM\`, \`SCALE 1:50\`), and tight structural hierarchy.
+
+## 4. Spacing & Elevation Specs
+- **Corner Radius:** Strictly \`0px\` everywhere—pure orthogonal engineering geometry.
+- **Linework:** Crisp \`1px\` solid and dashed white borders (\`rgba(240, 247, 255, 0.45)\`) with zero drop shadows.
+
+## 5. Component Recipes
+- **Inverted Spec Button:** Solid \`#F0F7FF\` white fill with \`#0B3D91\` bold monospace label.
+- **Title Block Panel:** Double-ruled border frame containing sheet number, revision date, and isometric wireframe icon.
+
+## 6. Explicit "Never Do" Constraints
+- **Never** round corners or apply soft elevation shadows.
+- **Never** introduce clashing warm neon pinks or oranges—keep the schematic strictly within cyanotype blues and chalk white.
+- **Never** make grid lines too bright; keep minor grid opacity under \`0.14\` so white typography stays effortless to read.`,
+    agentsSnippet: `# AGENTS.md — Blueprint Architectural CAD
+
+- Palette: Saturated cyanotype #0B3D91 canvas with fine white coordinate grid, #082E6F inset modules, #F0F7FF chalk-white linework & inverted primary buttons, #7DD3FC dimension callouts.
+- Geometry & Type: Strictly 0px corners, zero shadows, 100% JetBrains Mono tabular engineering labels.
+- Never Do: No rounded pills, no drop shadows, no clashing warm colors.`,
+    cssVariables: `/* Blueprint Architectural CAD | Apache-2.0 */
+:root {
+  --cad-bg: #0B3D91;
+  --cad-surface: #082E6F;
+  --cad-line: rgba(240, 247, 255, 0.45);
+  --cad-ink: #F0F7FF;
+  --cad-accent: #7DD3FC;
+  --cad-radius: 0px;
+}`,
+  },
+  {
+    id: 'skill-bioluminescent-abyss',
+    slug: 'bioluminescent-deep-sea',
+    name: 'Bioluminescent Deep Sea',
+    tagline:
+      'Mariana trench midnight canvas illuminated by organic aqua jellyfish membranes, fluid curves, and serene abyssal glow.',
+    category: 'Experimental',
+    tags: ['bioluminescent', 'deep-sea', 'organic', 'luminous', 'dark-mode'],
+    license: 'MIT',
+    palette: ['#030914', '#08182C', '#00F5D4', '#0EA5E9', '#E6FFFA'],
+    tokens: {
+      bg: '#030914',
+      surface: 'rgba(8, 24, 44, 0.72)',
+      text: '#E6FFFA',
+      muted: '#7DD3CE',
+      primary: '#00F5D4',
+      primaryText: '#030914',
+      border: 'rgba(0, 245, 212, 0.3)',
+      radius: '24px',
+      shadow:
+        '0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(0, 245, 212, 0.25)',
+      fontDisplay: '"Fraunces", Georgia, serif',
+      fontBody: '"Plus Jakarta Sans", sans-serif',
+    },
+    previewVariant: 'bioluminescent-abyss',
+    skillMarkdown: `---
+name: Bioluminescent Deep Sea
+slug: bioluminescent-deep-sea
+category: Experimental
+license: MIT
+---
+
+# Bioluminescent Deep Sea — Agent Design Skill
+
+## 1. Design Philosophy
+Bioluminescent Deep Sea pairs the calm darkness of deep ocean trenches (\`#030914\`) with organic, living turquoise-aqua light (\`#00F5D4\`). Instead of harsh cyberpunk grids, surfaces feel fluid, translucent, and botanical—ideal for biotech, audio synthesis, ocean research, and atmospheric creative apps.
+
+## 2. Color Palette & Surface Roles
+- **Mariana Trench Ink:** \`#030914\` — Ultra-deep oceanic canvas.
+- **Abyssal Membrane:** \`#08182C\` (72% opacity) — Translucent fluid cards with soft cyan rim sheen.
+- **Bioluminescent Aqua:** \`#00F5D4\` (ink \`#030914\`) — Luminous primary actions and living indicator accents.
+- **Pelagic Cerulean:** \`#0EA5E9\` — Secondary ambient water caustics.
+- **Seafoam Ink:** \`#E6FFFA\` — Soft, high-contrast primary text.
+
+## 3. Typography Rules
+- **Display:** \`Fraunces\` Regular/Medium serif giving organic elegance against the dark deep-sea canvas.
+- **Body & Controls:** \`Plus Jakarta Sans\` with subtle \`+0.01em\` optical tracking for crisp legibility on dark surfaces.
+
+## 4. Spacing & Elevation Specs
+- **Corner Radius:** Fluid \`24px–28px\` organic curves on containers; full-pill buttons.
+- **Luminescence:** Soft inner rim highlight (\`inset 0 1px 0 rgba(0,245,212,0.28)\`) + diffused caustic radial backdrop glow.
+
+## 5. Component Recipes
+- **Luminous Capsule CTA:** Solid \`#00F5D4\` pill with deep \`#030914\` bold text and subtle \`0 6px 22px rgba(0,245,212,0.35)\` bloom.
+- **Translucent Membrane Card:** \`rgba(8,24,44,0.72)\` with \`backdrop-filter: blur(14px)\` and \`1px solid rgba(0,245,212,0.28)\`.
+
+## 6. Explicit "Never Do" Constraints
+- **Never** use harsh boxy \`0px\` corners or aggressive red/magenta cyberpunk neon.
+- **Never** use white text on \`#00F5D4\` aqua buttons—always use deep \`#030914\` ink.
+- **Never** crowd cards tightly—leave generous oceanic negative space between luminous elements.`,
+    agentsSnippet: `# AGENTS.md — Bioluminescent Deep Sea
+
+- Aesthetic: Midnight ocean #030914 canvas, translucent #08182C fluid 24px membrane cards, bioluminescent aqua #00F5D4 pill CTAs (ink #030914), soft pelagic #0EA5E9 caustics.
+- Typography: Fraunces organic display serif + Plus Jakarta Sans body (+0.01em tracking).
+- Never Do: No boxy 0px corners, no cyberpunk purple/magenta neon, no white text on bright aqua.`,
+    cssVariables: `/* Bioluminescent Deep Sea | MIT */
+:root {
+  --abyss-bg: #030914;
+  --abyss-surface: rgba(8, 24, 44, 0.72);
+  --abyss-aqua: #00F5D4;
+  --abyss-blue: #0EA5E9;
+  --abyss-ink: #E6FFFA;
+  --abyss-radius: 24px;
+}`,
+  },
+  {
+    id: 'skill-paper-cutout-collage',
+    slug: 'paper-cutout-collage',
+    name: 'Paper Cutout Collage',
+    tagline:
+      'Handmade craft-board scrapbook aesthetic with masking-tape tabs, tilted cut-paper cards, and Matisse-inspired bold color blocks.',
+    category: 'Experimental',
+    tags: ['collage', 'cutout', 'tactile', 'scrapbook', 'art-school'],
+    license: 'CC-BY-4.0',
+    palette: ['#F4ECE0', '#FFFDF8', '#E63946', '#F4A261', '#1D3557'],
+    tokens: {
+      bg: '#F4ECE0',
+      surface: '#FFFDF8',
+      text: '#1D3557',
+      muted: '#5C677D',
+      primary: '#E63946',
+      primaryText: '#FFFFFF',
+      border: '#D5C7B2',
+      radius: '3px',
+      shadow: '3px 6px 0px rgba(29, 53, 87, 0.16)',
+      fontDisplay: '"Fraunces", Georgia, serif',
+      fontBody: '"Plus Jakarta Sans", sans-serif',
+    },
+    previewVariant: 'paper-cutout-collage',
+    skillMarkdown: `---
+name: Paper Cutout Collage
+slug: paper-cutout-collage
+category: Experimental
+license: CC-BY-4.0
+---
+
+# Paper Cutout Collage — Agent Design Skill
+
+## 1. Design Philosophy
+Paper Cutout Collage brings studio craft-table warmth, Matisse gouache cut-outs, and tactile handmade zines onto the web. Warm kraft-cream board (\`#F4ECE0\`), translucent masking-tape strips, slightly angled paper cards, and bold vermilion/cobalt paper shapes make digital products feel joyfully human.
+
+## 2. Color Palette & Surface Roles
+- **Kraft Studio Board:** \`#F4ECE0\` — Warm textured paper mat background.
+- **Cut-Out Cardstock:** \`#FFFDF8\` — Crisp bright paper slips pinned on top.
+- **Gouache Vermilion:** \`#E63946\` (ink \`#FFFFFF\`) — Hand-cut primary action stickers.
+- **Ochre Tape:** \`#F4A261\` — Decorative translucent masking tape and secondary cut shapes.
+- **Prussian Ink:** \`#1D3557\` — Rich deep-navy typography and stamped index numbers.
+
+## 3. Typography Rules
+- **Display:** \`Fraunces\` Bold serif with expressive organic ink traps.
+- **Notes & Labels:** \`Plus Jakarta Sans\` paired with handwritten-feel rotated stamp badges in \`JetBrains Mono\`.
+
+## 4. Spacing & Elevation Specs
+- **Corner Radius:** Subtle \`2px–4px\` scissor-cut paper edges.
+- **Cutout Depth:** Crisp angled paper drop shadow (\`3px 6px 0 rgba(29, 53, 87, 0.16)\`) combined with gentle \`±1.5deg\` card tilt on decorative tiles.
+
+## 5. Component Recipes
+- **Taped Paper Slip:** \`#FFFDF8\` cardstock box topped with a semi-translucent \`rgba(244, 162, 97, 0.45)\` horizontal tape bar.
+- **Gouache Cutout Button:** Bold \`#E63946\` rectangle with subtle \`-1deg\` micro-tilt that snaps flat on hover.
+
+## 6. Explicit "Never Do" Constraints
+- **Never** tilt long-form reading paragraphs or form inputs—keep interactive text horizontal for comfort.
+- **Never** use sleek dark-mode neon or futuristic glassmorphism inside a craft-paper collage.
+- **Never** make every card the exact same angle; vary subtle \`-1.5deg\`, \`0deg\`, and \`+1.5deg\` rhythm naturally.`,
+    agentsSnippet: `# AGENTS.md — Paper Cutout Collage
+
+- Aesthetic: Warm kraft board (#F4ECE0), crisp cut-out paper slips (#FFFDF8) with masking-tape strips (#F4A261), gouache vermilion CTAs (#E63946), deep Prussian ink (#1D3557).
+- Depth & Rhythm: Crisp directional paper shadows + subtle ±1.5deg tilt on accent stamps/cards (keep body prose & inputs flat).
+- Typography: Fraunces Bold display serif + Plus Jakarta Sans body.`,
+    cssVariables: `/* Paper Cutout Collage | CC-BY-4.0 */
+:root {
+  --collage-bg: #F4ECE0;
+  --collage-paper: #FFFDF8;
+  --collage-red: #E63946;
+  --collage-ochre: #F4A261;
+  --collage-navy: #1D3557;
+  --collage-radius: 3px;
+}`,
+  },
 ];
 

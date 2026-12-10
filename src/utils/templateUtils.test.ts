@@ -8,8 +8,8 @@ import {
 } from './templateUtils';
 import { isValidHexColor } from './skillUtils';
 
-test('seed templates catalog contains 8 unique complete website templates with zero fabricated authors', () => {
-  assert.equal(SEED_TEMPLATES.length, 8);
+test('seed templates catalog contains 12 unique complete website templates with zero fabricated authors', () => {
+  assert.equal(SEED_TEMPLATES.length, 12);
   const slugs = new Set(SEED_TEMPLATES.map((t) => t.slug));
   assert.equal(slugs.size, SEED_TEMPLATES.length);
 
@@ -40,12 +40,15 @@ test('filterAndSortTemplates filters by category, search query, and sorts determ
   assert.equal(commerce.length, 1);
   assert.equal(commerce[0].slug, 'forma-objects-commerce');
 
+  const experimental = filterAndSortTemplates(SEED_TEMPLATES, '', 'Experimental', 'curated');
+  assert.equal(experimental.length, 4);
+
   const bySection = filterAndSortTemplates(SEED_TEMPLATES, 'tasting menu', 'All', 'alphabetical');
   assert.equal(bySection.length, 1);
   assert.equal(bySection[0].slug, 'osteria-luce-hospitality');
 
   const alpha = filterAndSortTemplates(SEED_TEMPLATES, '', 'All', 'alphabetical');
-  assert.equal(alpha[0].name, 'Forma Objects');
+  assert.equal(alpha[0].name, 'Aether OS 98');
 
   const reverseAlpha = filterAndSortTemplates(SEED_TEMPLATES, '', 'All', 'reverse-alphabetical');
   assert.equal(reverseAlpha[0].name, 'Vespera Cloud');
