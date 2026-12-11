@@ -1,15 +1,19 @@
-import { SortOption } from '../types/skill';
-import { TemplateCategory, WebsiteTemplate } from '../types/template';
+import {
+  SortOption,
+  TemplateCategory,
+  WebsiteTemplate,
+} from '../types/template';
 
 export const TEMPLATE_CATEGORIES: readonly ('All' | TemplateCategory)[] = [
   'All',
-  'Experimental',
+  'Agency',
+  'Product 3D',
   'SaaS & AI',
   'Portfolio',
-  'Agency',
   'Commerce',
-  'Editorial',
-  'Hospitality',
+  'Architecture',
+  'Spatial OS',
+  'Creative Lab',
 ] as const;
 
 export function filterAndSortTemplates(
@@ -68,6 +72,10 @@ export function generateTemplateJsonExport(template: WebsiteTemplate): string {
 
   if (template.author) {
     payload.author = template.author;
+  }
+
+  if (template.sourceUrl) {
+    payload.sourceUrl = template.sourceUrl;
   }
 
   return JSON.stringify(payload, null, 2);

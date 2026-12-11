@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CatalogItem } from '../utils/catalogUtils';
 import { TemplateRenderer } from './TemplateRenderer';
-import { MiniPreview } from './MiniPreview';
 
 interface GalleryCardProps {
   entry: CatalogItem;
@@ -15,10 +14,39 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({
   index,
   onOpenPreview,
 }) => {
+  const cardRef = useRef<HTMLElement | null>(null);
   const specimenNumber = String(index + 1).padStart(2, '0');
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch') return;
+    const el = cardRef.current;
+    if (!el) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty('--card-rx', `${(-py * 5).toFixed(2)}deg`);
+    el.style.setProperty('--card-ry', `${(px * 6).toFixed(2)}deg`);
+  };
+
+  const handlePointerLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty('--card-rx', '0deg');
+    el.style.setProperty('--card-ry', '0deg');
+  };
 
   return (
     <article
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       data-testid={`gallery-card-${entry.slug}`}
       data-tone={entry.tone}
       data-category={entry.category}
@@ -30,23 +58,13 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({
         aria-label={`Inspect ${entry.name}`}
         className="block w-full text-left focus-visible:outline-offset-4"
       >
-        {/* Crisp Recessed Visual Artwork Surface */}
         <div className="overflow-hidden rounded-[12px] bg-[#161616] ring-1 ring-[#111210]/[0.09]">
-          {entry.kind === 'template' ? (
-            <TemplateRenderer
-              variant={entry.item.templateVariant}
-              mode="thumbnail"
-            />
-          ) : (
-            <MiniPreview
-              tokens={entry.item.tokens}
-              variant={entry.item.previewVariant}
-              title={entry.item.name}
-            />
-          )}
+          <TemplateRenderer
+            variant={entry.item.templateVariant}
+            mode="thumbnail"
+          />
         </div>
 
-        {/* Minimalist Physical Cardstock Footer Strip */}
         <div className="flex items-center justify-between gap-3 px-1 pt-3 pb-0.5">
           <div className="flex min-w-0 items-baseline gap-2.5">
             <span className="font-mono text-[11px] font-medium tabular-nums text-[#8A8D84]">

@@ -1,120 +1,67 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SEED_SKILLS } from '../data/skills';
 import { SEED_TEMPLATES } from '../data/templates';
 import {
-  UNIFIED_CATEGORIES,
-  buildUnifiedCatalog,
+  CatalogItem,
+  buildCatalog,
   classifyHexTone,
   filterCatalogItems,
-  getSimilarCatalogItems,
   spreadForVisualDiversity,
 } from './catalogUtils';
 
-test('unified catalog combines all 12 website templates and 22 design styles (34 items)', () => {
-  const catalog = buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS);
-  assert.equal(catalog.length, 34);
-  assert.equal(new Set(catalog.map((c) => c.id)).size, 34);
-
-  for (const cat of UNIFIED_CATEGORIES) {
-    if (cat === 'All') continue;
-    const matches = filterCatalogItems(catalog, {
-      mode: 'all',
-      category: cat,
-      query: '',
-      sortBy: 'curated',
-    });
-    assert.ok(matches.length >= 1, `Unified category ${cat} has at least 1 design`);
-  }
+test('catalog serves three contrasting tones (dark, light, vivid) with zero adjacent duplicates', () => {
+  const catalog = buildCatalog(SEED_TEMPLATES);
+  assert.equal(catalog.length, 3);
+  const tones = new Set(catalog.map((c) => c.tone));
+  assert.deepEqual(tones, new Set(['dark', 'light', 'vivid']));
+  assert.equal(catalog[0].tone, 'dark');
+  assert.notEqual(catalog[0].tone, catalog[1].tone);
+  assert.notEqual(catalog[1].tone, catalog[2].tone);
 });
 
-test('spreadForVisualDiversity keeps adjacent horizontal and vertical cards distinct in tone and category', () => {
-  const catalog = buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS);
-  const spread3 = spreadForVisualDiversity(catalog, 3, 0);
+test('spreadForVisualDiversity keeps adjacent cards distinct on multi-item catalogs', () => {
+  const base = buildCatalog(SEED_TEMPLATES)[0];
+  const synthetic: CatalogItem[] = [
+    { ...base, id: 'a', slug: 'a', category: 'Agency', tone: 'dark' },
+    { ...base, id: 'b', slug: 'b', category: 'Agency', tone: 'dark' },
+    { ...base, id: 'c', slug: 'c', category: 'Commerce', tone: 'light' },
+    { ...base, id: 'd', slug: 'd', category: 'Commerce', tone: 'light' },
+    { ...base, id: 'e', slug: 'e', category: 'Portfolio', tone: 'vivid' },
+    { ...base, id: 'f', slug: 'f', category: 'Portfolio', tone: 'vivid' },
+  ];
 
-  // Verify zero horizontal same-category collisions in 3-column layout
-  let horizontalCategoryMatches = 0;
-  let horizontalToneMatches = 0;
-  for (let i = 0; i < spread3.length; i++) {
+  const spread = spreadForVisualDiversity(synthetic, 3, 0);
+  assert.equal(spread.length, 6);
+  for (let i = 0; i < spread.length; i++) {
     if (i % 3 > 0) {
-      if (spread3[i].category === spread3[i - 1].category) {
-        horizontalCategoryMatches++;
-      }
-      if (spread3[i].tone === spread3[i - 1].tone) {
-        horizontalToneMatches++;
-      }
+      assert.notEqual(spread[i].tone, spread[i - 1].tone);
+      assert.notEqual(spread[i].category, spread[i - 1].category);
     }
   }
-  assert.equal(horizontalCategoryMatches, 0, 'No two adjacent cards share the same category');
-  // At least 90% of horizontal transitions contrast in tone
-  assert.ok(
-    horizontalToneMatches <= 2,
-    `Expected <= 2 horizontal same-tone pairs, got ${horizontalToneMatches}`
-  );
-
-  // Seeded remix produces a distinct valid ordering with all 34 unique items preserved
-  const remixed = spreadForVisualDiversity(catalog, 3, 7);
-  assert.equal(remixed.length, 34);
-  assert.equal(new Set(remixed.map((c) => c.id)).size, 34);
-  assert.notDeepEqual(
-    spread3.map((c) => c.id),
-    remixed.map((c) => c.id)
-  );
 });
 
 test('classifyHexTone accurately distinguishes dark, light, and vivid palettes', () => {
-  assert.equal(classifyHexTone('#0B0C0F'), 'dark');
-  assert.equal(classifyHexTone('#FFFFFF'), 'light');
-  assert.equal(classifyHexTone('#B91C1C'), 'vivid');
+  assert.equal(classifyHexTone('#111312'), 'dark');
+  assert.equal(classifyHexTone('#EFECE4'), 'light');
+  assert.equal(classifyHexTone('#B41522'), 'vivid');
 });
 
-test('filterCatalogItems filters by mode, category, search query, and sort order', () => {
-  const catalog = buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS);
+test('filterCatalogItems filters accurately by category and search query', () => {
+  const catalog = buildCatalog(SEED_TEMPLATES);
 
-  const experimental = filterCatalogItems(catalog, {
-    mode: 'all',
-    category: 'Experimental',
+  const portfolio = filterCatalogItems(catalog, {
+    category: 'Portfolio',
     query: '',
     sortBy: 'curated',
   });
-  assert.equal(experimental.length, 10);
+  assert.equal(portfolio.length, 1);
+  assert.equal(portfolio[0].slug, 'maren-holt-3d');
 
-  const agency = filterCatalogItems(catalog, {
-    mode: 'all',
-    category: 'Agency',
-    query: '',
-    sortBy: 'curated',
-  });
-  assert.equal(agency.length, 3);
-  assert.ok(agency.some((i) => i.slug === 'obsidian-motion-agency'));
-  assert.ok(agency.some((i) => i.slug === 'solstice-brand-house'));
-  assert.ok(agency.some((i) => i.slug === 'studio-kinetik-agency'));
-
-  const editorialAll = filterCatalogItems(catalog, {
-    mode: 'all',
-    category: 'Editorial',
-    query: '',
-    sortBy: 'curated',
-  });
-  assert.equal(editorialAll.length, 4);
-
-  const searchClay = filterCatalogItems(catalog, {
-    mode: 'all',
+  const recordmeeSearch = filterCatalogItems(catalog, {
     category: 'All',
-    query: 'clay',
+    query: 'recordmee',
     sortBy: 'curated',
   });
-  assert.equal(searchClay.length, 1);
-  assert.equal(searchClay[0].slug, 'soft-claymorphism');
-});
-
-test('getSimilarCatalogItems returns distinct related items excluding the active target', () => {
-  const catalog = buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS);
-  const target = catalog.find((c) => c.slug === 'obsidian-motion-agency')!;
-  const similar = getSimilarCatalogItems(target, catalog, 4);
-
-  assert.equal(similar.length, 4);
-  assert.ok(similar.every((item) => item.id !== target.id));
-  assert.equal(similar[0].category, 'Agency');
-  assert.equal(similar[1].category, 'Agency');
+  assert.equal(recordmeeSearch.length, 1);
+  assert.equal(recordmeeSearch[0].slug, 'vanguard-bold-studio');
 });

@@ -6,6 +6,7 @@ interface HeaderProps {
   onSearchChange: (value: string) => void;
   gridColumns: 3 | 4;
   onGridColumnsChange: (cols: 3 | 4) => void;
+  visibleCount: number;
   onRemixSpread: () => void;
   onResetHome: () => void;
 }
@@ -15,6 +16,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSearchChange,
   gridColumns,
   onGridColumnsChange,
+  visibleCount,
   onRemixSpread,
   onResetHome,
 }) => {
@@ -55,10 +57,10 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </button>
 
-        {/* Zone 2: Elevated Search Field with Cmd+K */}
+        {/* Zone 2: Search */}
         <div className="relative flex-1 min-w-0 max-w-md">
           <label htmlFor="directory-search" className="sr-only">
-            Search website templates and design styles
+            Search templates
           </label>
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7A7D74]"
@@ -68,16 +70,17 @@ export const Header: React.FC<HeaderProps> = ({
             ref={inputRef}
             id="directory-search"
             type="search"
+            maxLength={80}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search websites, styles, tags..."
+            placeholder="Search..."
             className="h-9 w-full rounded-full border border-[#D8DBD2] bg-[#FFFFFF] pl-9 pr-8 sm:pr-14 text-xs text-[#111210] placeholder:text-[#868980] shadow-[0_1px_2px_rgba(17,18,16,0.04)] transition-colors focus:border-[#2B4EFF] focus:outline-none"
           />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              aria-label="Clear search query"
+              aria-label="Clear search"
               className="absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#63665E] hover:bg-[#F1F2EE] hover:text-[#111210]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -92,50 +95,54 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        {/* Zone 3: Studio Table Controls (Shuffle Spread + Density) */}
+        {/* Zone 3: Contextual Table Controls (only rendered when actionable) */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onRemixSpread}
-            aria-label="Shuffle visual spread"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D8DBD2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#111210] shadow-[0_1px_2px_rgba(17,18,16,0.04)] transition-colors hover:border-[#111210] whitespace-nowrap shrink-0"
-          >
-            <Shuffle className="h-3.5 w-3.5 text-[#2B4EFF]" aria-hidden="true" />
-            <span className="hidden sm:inline">Shuffle</span>
-          </button>
+          {visibleCount >= 2 && (
+            <button
+              type="button"
+              onClick={onRemixSpread}
+              aria-label="Shuffle templates"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D8DBD2] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#111210] shadow-[0_1px_2px_rgba(17,18,16,0.04)] transition-colors hover:border-[#111210] whitespace-nowrap shrink-0"
+            >
+              <Shuffle className="h-3.5 w-3.5 text-[#2B4EFF]" aria-hidden="true" />
+              <span className="hidden sm:inline">Shuffle</span>
+            </button>
+          )}
 
-          <div
-            className="hidden xl:inline-flex items-center rounded-full border border-[#D8DBD2] bg-[#FFFFFF] p-0.5 shadow-[0_1px_2px_rgba(17,18,16,0.04)]"
-            role="group"
-            aria-label="Grid column density"
-          >
-            <button
-              type="button"
-              onClick={() => onGridColumnsChange(3)}
-              aria-pressed={gridColumns === 3}
-              aria-label="3-column gallery layout"
-              className={`inline-flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
-                gridColumns === 3
-                  ? 'bg-[#111210] text-white'
-                  : 'text-[#63665E] hover:text-[#111210]'
-              }`}
+          {visibleCount >= 3 && (
+            <div
+              className="hidden xl:inline-flex items-center rounded-full border border-[#D8DBD2] bg-[#FFFFFF] p-0.5 shadow-[0_1px_2px_rgba(17,18,16,0.04)]"
+              role="group"
+              aria-label="Grid column density"
             >
-              <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onGridColumnsChange(4)}
-              aria-pressed={gridColumns === 4}
-              aria-label="4-column gallery layout"
-              className={`inline-flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
-                gridColumns === 4
-                  ? 'bg-[#111210] text-white'
-                  : 'text-[#63665E] hover:text-[#111210]'
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => onGridColumnsChange(3)}
+                aria-pressed={gridColumns === 3}
+                aria-label="3-column gallery layout"
+                className={`inline-flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
+                  gridColumns === 3
+                    ? 'bg-[#111210] text-white'
+                    : 'text-[#63665E] hover:text-[#111210]'
+                }`}
+              >
+                <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onGridColumnsChange(4)}
+                aria-pressed={gridColumns === 4}
+                aria-label="4-column gallery layout"
+                className={`inline-flex h-7 w-8 items-center justify-center rounded-full transition-colors ${
+                  gridColumns === 4
+                    ? 'bg-[#111210] text-white'
+                    : 'text-[#63665E] hover:text-[#111210]'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </header>

@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCcw, SearchX } from 'lucide-react';
-import { SEED_SKILLS } from './data/skills';
 import { SEED_TEMPLATES } from './data/templates';
-import { CatalogMode } from './types/template';
 import {
   CatalogItem,
   UNIFIED_CATEGORIES,
   UnifiedCategory,
-  buildUnifiedCatalog,
+  buildCatalog,
   filterCatalogItems,
   getSimilarCatalogItems,
 } from './utils/catalogUtils';
@@ -23,7 +21,6 @@ import { Toast, ToastMessage } from './components/Toast';
 const DOCK_CATEGORIES = UNIFIED_CATEGORIES.filter((c) => c !== 'All');
 
 export default function App() {
-  const [catalogMode, setCatalogMode] = useState<CatalogMode>('all');
   const [selectedCategory, setSelectedCategory] =
     useState<UnifiedCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -33,9 +30,14 @@ export default function App() {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
-  const allItems = useMemo(
-    () => buildUnifiedCatalog(SEED_TEMPLATES, SEED_SKILLS),
-    []
+  const allItems = useMemo(() => buildCatalog(SEED_TEMPLATES), []);
+
+  const activeCategories = useMemo(
+    () =>
+      DOCK_CATEGORIES.filter((cat) =>
+        allItems.some((item) => item.category === cat)
+      ),
+    [allItems]
   );
 
   const showToast = useCallback((text: string) => {
@@ -45,7 +47,7 @@ export default function App() {
     setToast({ id: Date.now(), text });
     toastTimerRef.current = window.setTimeout(() => {
       setToast(null);
-    }, 2600);
+    }, 2400);
   }, []);
 
   useEffect(() => {
@@ -59,21 +61,13 @@ export default function App() {
   const visibleItems = useMemo(
     () =>
       filterCatalogItems(allItems, {
-        mode: catalogMode,
         category: selectedCategory,
         query: searchQuery,
         sortBy: 'curated',
         columns: gridColumns,
         spreadSeed,
       }),
-    [
-      allItems,
-      catalogMode,
-      selectedCategory,
-      searchQuery,
-      gridColumns,
-      spreadSeed,
-    ]
+    [allItems, selectedCategory, searchQuery, gridColumns, spreadSeed]
   );
 
   const activeEntry = useMemo(
@@ -117,21 +111,14 @@ export default function App() {
   const handleCopyText = useCallback(
     async (text: string, successMessage: string) => {
       const ok = await copyTextToClipboard(text);
-      showToast(
-        ok
-          ? successMessage
-          : 'Clipboard unavailable — select and copy manually.'
-      );
+      showToast(ok ? successMessage : 'Copy failed — select manually.');
     },
     [showToast]
   );
 
   const handleDownloadMarkdown = useCallback(
     (entry: CatalogItem) => {
-      const filename =
-        entry.kind === 'template'
-          ? `${entry.slug}-template-SKILL.md`
-          : `${entry.slug}-SKILL.md`;
+      const filename = `${entry.slug}-SKILL.md`;
       triggerMarkdownDownload(filename, entry.item.skillMarkdown);
       showToast(`Downloaded ${filename}`);
     },
@@ -139,7 +126,6 @@ export default function App() {
   );
 
   const handleResetFilters = useCallback(() => {
-    setCatalogMode('all');
     setSelectedCategory('All');
     setSearchQuery('');
     setSpreadSeed(0);
@@ -147,10 +133,19 @@ export default function App() {
 
   const handleRemixSpread = useCallback(() => {
     setSpreadSeed((prev) => prev + 1);
-    showToast('Remixed card spread for visual variety');
+    showToast('Shuffled layout');
   }, [showToast]);
 
-  const isAllSelected = catalogMode === 'all' && selectedCategory === 'All';
+  const gridClassName =
+    visibleItems.length === 1
+      ? 'mx-auto mt-2 w-full max-w-[760px]'
+      : visibleItems.length === 2
+        ? 'mx-auto mt-2 grid w-full max-w-[1220px] grid-cols-1 gap-7 md:grid-cols-2'
+        : `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${
+            gridColumns === 4
+              ? 'gap-5 xl:grid-cols-4'
+              : 'gap-6 lg:gap-7 xl:grid-cols-3'
+          }`;
 
   return (
     <div className="studio-mat-bg min-h-screen text-[#111210] flex flex-col">
@@ -159,6 +154,7 @@ export default function App() {
         onSearchChange={setSearchQuery}
         gridColumns={gridColumns}
         onGridColumnsChange={setGridColumns}
+        visibleCount={visibleItems.length}
         onRemixSpread={handleRemixSpread}
         onResetHome={() => {
           handleResetFilters();
@@ -166,21 +162,20 @@ export default function App() {
         }}
       />
 
-      {/* Main Physical Specimen Light-Table Grid */}
-      <main className="mx-auto w-full max-w-[1520px] flex-1 px-4 pt-6 pb-28 sm:px-6 sm:pt-7 lg:px-8">
+      <main className="mx-auto w-full max-w-[1520px] flex-1 px-4 pt-6 pb-36 sm:px-6 sm:pt-7 sm:pb-28 lg:px-8">
         {visibleItems.length === 0 ? (
           <section
             data-testid="empty-directory-state"
-            className="specimen-card mx-auto mt-12 flex max-w-md flex-col items-center justify-center rounded-[24px] px-6 py-14 text-center"
+            className="specimen-card mx-auto mt-12 flex max-w-sm flex-col items-center justify-center rounded-[24px] px-6 py-14 text-center"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#DFE1DA] bg-[#F7F8F5] text-[#63665E]">
               <SearchX className="h-5 w-5" aria-hidden="true" />
             </div>
             <h1 className="mt-4 font-display text-2xl text-[#111210]">
-              No matching specimens
+              No matching templates
             </h1>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#63665E]">
-              Try another keyword or clear your active filter in the studio dock.
+            <p className="mt-1.5 text-xs text-[#63665E]">
+              Clear filters or try another term.
             </p>
             <button
               type="button"
@@ -188,18 +183,16 @@ export default function App() {
               className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#2B4EFF] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#1E3EE0]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset filters</span>
+              <span>Reset</span>
             </button>
           </section>
         ) : (
           <div
             data-testid="gallery-grid"
-            data-columns={gridColumns}
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${
-              gridColumns === 4
-                ? 'gap-5 xl:grid-cols-4'
-                : 'gap-6 lg:gap-7 xl:grid-cols-3'
-            }`}
+            data-columns={
+              visibleItems.length <= 2 ? visibleItems.length : gridColumns
+            }
+            className={gridClassName}
           >
             {visibleItems.map((entry, idx) => (
               <GalleryCard
@@ -213,78 +206,51 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Studio Footer (padded cleanly above the floating dock) */}
-      <footer className="border-t border-[#DFE1DA] bg-[#F1F2EE]/80 pb-20">
-        <div className="mx-auto flex max-w-[1520px] flex-col gap-2 px-4 py-6 text-xs text-[#63665E] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <footer className="border-t border-[#DFE1DA] bg-[#F1F2EE]/80 pb-24">
+        <div className="mx-auto flex max-w-[1520px] flex-col gap-2 px-4 py-5 text-xs text-[#63665E] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
             <span className="font-semibold text-[#111210]">DesignSkills</span> ·
-            Curated website templates &amp; frontend design systems.
+            Curated 3D website templates
           </p>
-          <p className="font-mono text-[11px]">
-            MIT · CC-BY-4.0 · Apache-2.0
-          </p>
+          <p className="font-mono text-[11px]">MIT · Framer · Recordmee</p>
         </div>
       </footer>
 
-      {/* Original Floating Bottom Studio Command Dock */}
       <nav
-        aria-label="Filter specimens by format and category"
+        aria-label="Filter by category"
         data-testid="floating-studio-dock"
         className="fixed bottom-4 left-1/2 z-30 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 rounded-full border border-white/12 bg-[#141513]/92 p-1.5 shadow-[0_16px_42px_-10px_rgba(17,18,16,0.48)] backdrop-blur-xl"
       >
         <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
-          {/* Format Mode Switcher */}
-          {(
-            [
-              { id: 'all', label: 'All' },
-              { id: 'templates', label: 'Websites' },
-              { id: 'styles', label: 'Styles' },
-            ] as const
-          ).map((mode) => {
-            const active =
-              mode.id === 'all'
-                ? isAllSelected
-                : catalogMode === mode.id && selectedCategory === 'All';
-            return (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => {
-                  setCatalogMode(mode.id);
-                  setSelectedCategory('All');
-                }}
-                aria-pressed={active}
-                className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  active
-                    ? 'bg-[#2B4EFF] text-white shadow-[0_2px_8px_rgba(43,78,255,0.45)]'
-                    : 'text-[#C7CAC2] hover:bg-white/8 hover:text-white'
-                }`}
-              >
-                {mode.label}
-              </button>
-            );
-          })}
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('All')}
+            aria-pressed={selectedCategory === 'All'}
+            className={`h-8 rounded-full px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              selectedCategory === 'All'
+                ? 'bg-[#2B4EFF] text-white shadow-[0_2px_8px_rgba(43,78,255,0.45)]'
+                : 'text-[#C7CAC2] hover:bg-white/8 hover:text-white'
+            }`}
+          >
+            All 3D
+          </button>
 
-          <span
-            aria-hidden="true"
-            className="mx-1 h-4 w-px shrink-0 bg-white/15"
-          />
+          {activeCategories.length > 0 && (
+            <span
+              aria-hidden="true"
+              className="mx-1 h-4 w-px shrink-0 bg-white/15"
+            />
+          )}
 
-          {/* Category Quick-Filters */}
-          {DOCK_CATEGORIES.map((category) => {
+          {activeCategories.map((category) => {
             const active = selectedCategory === category;
             return (
               <button
                 key={category}
                 type="button"
-                onClick={() => {
-                  if (active) {
-                    setSelectedCategory('All');
-                  } else {
-                    setSelectedCategory(category);
-                    setCatalogMode('all');
-                  }
-                }}
+                onClick={() =>
+                  setSelectedCategory(active ? 'All' : category)
+                }
                 aria-pressed={active}
                 className={`h-8 rounded-full px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active

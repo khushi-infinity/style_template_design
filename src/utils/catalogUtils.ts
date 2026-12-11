@@ -1,54 +1,34 @@
-import { DesignSkill, SkillCategory, SortOption } from '../types/skill';
 import {
-  CatalogMode,
+  SortOption,
   TemplateCategory,
   WebsiteTemplate,
 } from '../types/template';
 import { isValidHexColor } from './skillUtils';
 
-export type UnifiedCategory = 'All' | TemplateCategory | SkillCategory;
+export type UnifiedCategory = 'All' | TemplateCategory;
 export type VisualTone = 'dark' | 'light' | 'vivid';
 
-export type CatalogItem =
-  | {
-      kind: 'template';
-      id: string;
-      slug: string;
-      name: string;
-      category: TemplateCategory;
-      tone: VisualTone;
-      item: WebsiteTemplate;
-    }
-  | {
-      kind: 'style';
-      id: string;
-      slug: string;
-      name: string;
-      category: SkillCategory;
-      tone: VisualTone;
-      item: DesignSkill;
-    };
+export interface CatalogItem {
+  id: string;
+  slug: string;
+  name: string;
+  category: TemplateCategory;
+  tone: VisualTone;
+  item: WebsiteTemplate;
+}
 
 export const UNIFIED_CATEGORIES: readonly UnifiedCategory[] = [
   'All',
-  'Experimental',
   'Agency',
+  'Product 3D',
   'SaaS & AI',
   'Portfolio',
   'Commerce',
-  'Editorial',
-  'Hospitality',
-  'Tactile',
-  'Minimal',
-  'Brutalist',
-  'Retro',
-  'Glass',
+  'Architecture',
+  'Spatial OS',
+  'Creative Lab',
 ] as const;
 
-/**
- * Classifies a hex canvas color into a dominant visual tone so the layout
- * spreader can keep dark, light, and vivid cards visually separated.
- */
 export function classifyHexTone(hex: string): VisualTone {
   if (!isValidHexColor(hex)) return 'light';
   const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -64,62 +44,22 @@ export function classifyHexTone(hex: string): VisualTone {
   return 'light';
 }
 
-function resolveTemplateTone(tpl: WebsiteTemplate): VisualTone {
-  if (
-    tpl.templateVariant === 'aether-desktop-os' ||
-    tpl.templateVariant === 'hyperballistic-synth' ||
-    tpl.templateVariant === 'kawaii-sticker-pop'
-  ) {
-    return 'vivid';
-  }
-  const primaryCanvas = tpl.palette[0] ?? '#FFFFFF';
-  return classifyHexTone(primaryCanvas);
-}
-
-function resolveStyleTone(skill: DesignSkill): VisualTone {
-  if (
-    skill.previewVariant === 'claymorphism' ||
-    skill.previewVariant === 'frosted-bento' ||
-    skill.previewVariant === 'thermal-infrared' ||
-    skill.previewVariant === 'risograph-overprint' ||
-    skill.previewVariant === 'architectural-blueprint'
-  ) {
-    return 'vivid';
-  }
-  return classifyHexTone(skill.tokens.bg);
-}
-
-export function buildUnifiedCatalog(
-  templates: WebsiteTemplate[],
-  skills: DesignSkill[]
-): CatalogItem[] {
-  const templateItems: CatalogItem[] = templates.map((tpl) => ({
-    kind: 'template',
+export function buildCatalog(templates: WebsiteTemplate[]): CatalogItem[] {
+  const entries: CatalogItem[] = templates.map((tpl) => ({
     id: tpl.id,
     slug: tpl.slug,
     name: tpl.name,
     category: tpl.category,
-    tone: resolveTemplateTone(tpl),
+    tone: classifyHexTone(tpl.palette[0] ?? '#FFFFFF'),
     item: tpl,
   }));
 
-  const styleItems: CatalogItem[] = skills.map((skill) => ({
-    kind: 'style',
-    id: skill.id,
-    slug: skill.slug,
-    name: skill.name,
-    category: skill.category,
-    tone: resolveStyleTone(skill),
-    item: skill,
-  }));
-
-  return spreadForVisualDiversity([...templateItems, ...styleItems], 3, 0);
+  return spreadForVisualDiversity(entries, 3, 0);
 }
 
 /**
  * Deterministic 2D grid-aware spreader that maximizes visual contrast between
- * adjacent horizontal AND vertical cards (tone, category, and template/style kind).
- * Supports an optional seed for user-triggered "Remix Spread" shuffles.
+ * adjacent horizontal and vertical cards (tone and category).
  */
 export function spreadForVisualDiversity(
   items: CatalogItem[],
@@ -129,8 +69,8 @@ export function spreadForVisualDiversity(
   if (items.length <= 1) return [...items];
 
   const safeCols = Math.max(1, columns);
-  // Deterministic seeded permutation of input pool so remixing produces fresh valid spreads
   const pool = [...items];
+
   if (seed > 0) {
     let state = (seed * 2654435761) >>> 0;
     for (let i = pool.length - 1; i > 0; i--) {
@@ -143,11 +83,8 @@ export function spreadForVisualDiversity(
   const remaining = [...pool];
   const placed: CatalogItem[] = [];
 
-  // Start with a high-impact dark or vivid website template when seed === 0 for a bold opening card
   if (seed === 0) {
-    const heroIdx = remaining.findIndex(
-      (c) => c.kind === 'template' && c.tone === 'dark'
-    );
+    const heroIdx = remaining.findIndex((c) => c.tone === 'dark');
     if (heroIdx !== -1) {
       placed.push(remaining.splice(heroIdx, 1)[0]);
     }
@@ -170,20 +107,16 @@ export function spreadForVisualDiversity(
       col < safeCols - 1 && pos >= safeCols ? grid[pos - safeCols + 1] : null;
 
     let penalty = 0;
-    const horizontalNeighbors = [left, right];
-    for (const neighbor of horizontalNeighbors) {
+    for (const neighbor of [left, right]) {
       if (!neighbor) continue;
       if (candidate.tone === neighbor.tone) penalty += 22;
       if (candidate.category === neighbor.category) penalty += 14;
-      if (candidate.kind === neighbor.kind) penalty += 4;
     }
 
-    const verticalNeighbors = [above, below];
-    for (const neighbor of verticalNeighbors) {
+    for (const neighbor of [above, below]) {
       if (!neighbor) continue;
       if (candidate.tone === neighbor.tone) penalty += 14;
       if (candidate.category === neighbor.category) penalty += 11;
-      if (candidate.kind === neighbor.kind) penalty += 3;
     }
 
     if (diagLeft && candidate.category === diagLeft.category) penalty += 2;
@@ -208,17 +141,9 @@ export function spreadForVisualDiversity(
 
     for (let i = 0; i < remaining.length; i++) {
       const candidate = remaining[i];
-      // Base 2D neighbor collision penalty
-      let score = computeLocalPenalty(placed, pos, candidate);
-
-      // Prefer placing more abundant remaining tones when collision-free so rare tones
-      // are preserved as visual separators through the final rows.
-      score -= toneCounts[candidate.tone] * 1.4;
-
-      // Slight bonus for surfacing website templates evenly throughout the board
-      if (candidate.kind === 'template' && pos % 3 === 0) {
-        score -= 1;
-      }
+      const score =
+        computeLocalPenalty(placed, pos, candidate) -
+        toneCounts[candidate.tone] * 1.4;
 
       if (score < bestScore) {
         bestScore = score;
@@ -229,7 +154,6 @@ export function spreadForVisualDiversity(
     placed.push(remaining.splice(bestIndex, 1)[0]);
   }
 
-  // Deterministic refinement pass: swap pairs if doing so strictly lowers total grid collisions
   const totalGridPenalty = (grid: CatalogItem[]): number => {
     let total = 0;
     for (let i = 0; i < grid.length; i++) {
@@ -262,7 +186,6 @@ export function spreadForVisualDiversity(
 export function filterCatalogItems(
   items: CatalogItem[],
   options: {
-    mode: CatalogMode;
     category: UnifiedCategory;
     query: string;
     sortBy: SortOption;
@@ -270,36 +193,24 @@ export function filterCatalogItems(
     spreadSeed?: number;
   }
 ): CatalogItem[] {
-  const {
-    mode,
-    category,
-    query,
-    sortBy,
-    columns = 3,
-    spreadSeed = 0,
-  } = options;
+  const { category, query, sortBy, columns = 3, spreadSeed = 0 } = options;
   const normalizedQuery = query.trim().toLowerCase();
 
   const filtered = items.filter((entry) => {
-    if (mode === 'templates' && entry.kind !== 'template') return false;
-    if (mode === 'styles' && entry.kind !== 'style') return false;
     if (category !== 'All' && entry.category !== category) return false;
     if (!normalizedQuery) return true;
 
     const item = entry.item;
-    const extraFields = entry.kind === 'template' ? entry.item.sections : [];
-
     const haystack = [
       item.name,
       item.slug,
       item.tagline,
       item.category,
       item.license,
-      entry.kind,
       item.author?.name ?? '',
       item.author?.handle ?? '',
       ...item.tags,
-      ...extraFields,
+      ...item.sections,
     ]
       .join(' ')
       .toLowerCase();
@@ -329,7 +240,6 @@ export function getSimilarCatalogItems(
     .map((candidate, index) => {
       let score = 0;
       if (candidate.category === target.category) score += 5;
-      if (candidate.kind === target.kind) score += 2;
       for (const tag of candidate.item.tags) {
         if (targetTags.has(tag.toLowerCase())) {
           score += 1;

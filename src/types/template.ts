@@ -1,15 +1,32 @@
-import { DesignAuthor, SkillLicense } from './skill';
-
 export type TemplateCategory =
-  | 'Experimental'
+  | 'Agency'
+  | 'Product 3D'
   | 'SaaS & AI'
   | 'Portfolio'
-  | 'Agency'
   | 'Commerce'
-  | 'Editorial'
-  | 'Hospitality';
+  | 'Architecture'
+  | 'Spatial OS'
+  | 'Creative Lab';
 
-export type CatalogMode = 'all' | 'templates' | 'styles';
+export type TemplateVariant =
+  | 'terrava-studio'
+  | 'maren-holt-3d'
+  | 'vanguard-bold-studio';
+
+export type TemplateLicense =
+  | 'MIT'
+  | 'CC-BY-4.0'
+  | 'Apache-2.0'
+  | 'Framer Community'
+  | 'Creator Attribution';
+
+export interface DesignAuthor {
+  name: string;
+  handle?: string;
+  portfolioUrl?: string;
+  avatarInitials?: string;
+  avatarColor?: string;
+}
 
 export interface WebsiteTemplate {
   id: string;
@@ -18,24 +35,16 @@ export interface WebsiteTemplate {
   tagline: string;
   category: TemplateCategory;
   tags: string[];
-  license: SkillLicense;
+  license: TemplateLicense;
   author?: DesignAuthor;
-  palette: string[];
-  sections: string[];
-  templateVariant:
-    | 'vespera-saas'
-    | 'klara-folio'
-    | 'forma-commerce'
-    | 'kinetik-agency'
-    | 'folio-editorial'
-    | 'osteria-hospitality'
-    | 'obsidian-motion'
-    | 'solstice-brand'
-    | 'aether-desktop-os'
-    | 'hyperballistic-synth'
-    | 'solaris-orbital'
-    | 'kawaii-sticker-pop';
-  skillMarkdown: string;
-  agentsSnippet: string;
-  cssVariables: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
+  palette: string[]; // 4–5 hex codes
+  sections: string[]; // Ordered page blueprint sections
+  templateVariant: TemplateVariant;
+  skillMarkdown: string; // Agent-ready SKILL.md prompt
+  agentsSnippet: string; // Concise AGENTS.md ruleset
+  cssVariables: string; // Copy-ready :root CSS tokens
 }
+
+export type SortOption = 'curated' | 'alphabetical' | 'reverse-alphabetical';
